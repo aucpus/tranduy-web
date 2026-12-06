@@ -1,0 +1,143 @@
+{
+  "name": "Tran Duy.",
+  "logo_text": "Tran Duy",
+  "bio": "is a graphic & motion designer moving into automotive HMI/UX, focusing on the driver experience. Available for freelance projects at",
+  "email": "hello@tranduy.id.vn",
+  "seo_title": "Tran Duy – Graphic, Motion & HMI/UX Designer",
+  "seo_description": "Portfolio of Tran Duy: graphic design, motion design and automotive HMI/UX.",
+  "photo": "/images/uploads/photo.svg",
+  "icon": "/images/uploads/smiley.svg",
+  "portfolio_label": "Design Portfolio",
+  "info_label": "Information",
+  "filter_all_label": "All",
+  "nav_left": [
+    {
+      "label": "Motion Reel",
+      "url": "https://www.behance.net/"
+    }
+  ],
+  "nav_right": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    },
+    {
+      "label": "Get in Touch",
+      "url": "mailto:hello@tranduy.id.vn"
+    }
+  ],
+  "info_columns": [
+    {
+      "span": 2,
+      "sections": [
+        {
+          "title": "SERVICES",
+          "items": [
+            {
+              "label": "Graphic Design"
+            },
+            {
+              "label": "Motion Design"
+            },
+            {
+              "label": "UI/UX Design"
+            },
+            {
+              "label": "Automotive HMI"
+            },
+            {
+              "label": "Branding"
+            }
+          ]
+        },
+        {
+          "title": "FOLLOW",
+          "items": [
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/"
+            },
+            {
+              "label": "Behance",
+              "url": "https://www.behance.net/"
+            },
+            {
+              "label": "LinkedIn",
+              "url": "https://www.linkedin.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "span": 3,
+      "sections": [
+        {
+          "title": "TOOLS",
+          "items": [
+            {
+              "label": "Adobe Illustrator"
+            },
+            {
+              "label": "Adobe After Effects"
+            },
+            {
+              "label": "Figma"
+            },
+            {
+              "label": "HTML / CSS"
+            }
+          ]
+        },
+        {
+          "title": "EDUCATION",
+          "items": [
+            {
+              "label": "College Diploma – Information Technology"
+            },
+            {
+              "label": "HCMUTE – Wood & Interior Engineering (in progress)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "span": 2,
+      "sections": [
+        {
+          "title": "FOCUS",
+          "items": [
+            {
+              "label": "Driver Experience"
+            },
+            {
+              "label": "In-car Interfaces"
+            },
+            {
+              "label": "Motion for UI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "span": 5,
+      "sections": [
+        {
+          "title": "ABOUT",
+          "text": "I started as a graphic and motion designer, working daily with Illustrator and After Effects. Today I'm moving toward automotive HMI/UX: designing how drivers see, understand and interact with the car.\n\nI care about clear hierarchy, calm motion and interfaces that stay out of the way when the road needs your attention.\n\n[Email me](mailto:hello@tranduy.id.vn) for projects or a chat."
+        }
+      ]
+    },
+    {
+      "span": 2,
+      "sections": [
+        {
+          "title": "CREDITS",
+          "text": "Design & development\nTran Duy\n\n© 2026 tranduy.id.vn"
+        }
+      ]
+    }
+  ]
+}

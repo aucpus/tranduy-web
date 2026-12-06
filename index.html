@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tran Duy</title>
+  <meta name="description" content="">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav__group" id="navLeft">
+      <div class="topnav__bio topnav__bio--expandable" id="bio">
+        <span class="topnav__bio-ghost" data-bind="name"></span>
+        <span class="topnav__bio-full"><span data-bind="name"></span><span class="topnav__bio-more" id="bioMore"></span></span>
+      </div>
+      <a class="topnav__btn" data-view="portfolio">Design Portfolio</a>
+    </div>
+    <div class="topnav__group" id="navRight">
+      <a class="topnav__btn" data-view="info">Information</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- HOME -->
+    <section class="view view--home is-active" id="homeView">
+      <div class="home">
+        <h1 class="logo" id="logo" aria-label="">
+          <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg"><text id="logoText" x="0" y="0"></text></svg>
+        </h1>
+        <div class="squares">
+          <div class="square"><img id="photo" alt=""></div>
+          <div class="square"><img id="icon" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="view view--portfolio" id="portfolioView">
+      <div class="controls">
+        <div class="filters" id="filters"></div>
+        <div class="viewswitch">
+          <button class="filterButton active" id="btnGrid">Grid</button>
+          <button class="filterButton" id="btnList">List</button>
+        </div>
+      </div>
+      <div id="grid" class="grid fade-in"></div>
+      <div id="list" class="list" hidden></div>
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="view view--info" id="infoView">
+      <div class="info-grid fade-in" id="infoGrid"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

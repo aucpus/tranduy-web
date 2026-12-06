@@ -1,0 +1,104 @@
+{
+  "projects": [
+    {
+      "title": "HMI Dashboard Concept",
+      "services": [
+        "UI/UX",
+        "Automotive HMI"
+      ],
+      "date": "2026-10-01",
+      "gallery": [
+        {
+          "image": "/images/uploads/project1-1.svg"
+        },
+        {
+          "image": "/images/uploads/project1-2.svg"
+        },
+        {
+          "image": "/images/uploads/project1-3.svg"
+        }
+      ]
+    },
+    {
+      "title": "Infotainment Motion",
+      "services": [
+        "Motion Design",
+        "Automotive HMI"
+      ],
+      "date": "2026-08-15",
+      "gallery": [
+        {
+          "image": "/images/uploads/project2-1.svg"
+        },
+        {
+          "image": "/images/uploads/project2-2.svg"
+        }
+      ]
+    },
+    {
+      "title": "Cafe Brand Identity",
+      "services": [
+        "Branding",
+        "Graphic Design"
+      ],
+      "date": "2026-05-10",
+      "gallery": [
+        {
+          "image": "/images/uploads/project3-1.svg"
+        },
+        {
+          "image": "/images/uploads/project3-2.svg"
+        },
+        {
+          "image": "/images/uploads/project3-3.svg"
+        }
+      ]
+    },
+    {
+      "title": "Poster Series",
+      "services": [
+        "Graphic Design"
+      ],
+      "date": "2025-12-01",
+      "gallery": [
+        {
+          "image": "/images/uploads/project4-1.svg"
+        },
+        {
+          "image": "/images/uploads/project4-2.svg"
+        }
+      ]
+    },
+    {
+      "title": "Kinetic Type Reel",
+      "services": [
+        "Motion Design"
+      ],
+      "date": "2025-09-20",
+      "gallery": [
+        {
+          "image": "/images/uploads/project5-1.svg"
+        },
+        {
+          "image": "/images/uploads/project5-2.svg"
+        }
+      ]
+    },
+    {
+      "title": "Portfolio Website",
+      "services": [
+        "UI/UX",
+        "Web Design"
+      ],
+      "date": "2025-06-01",
+      "gallery": [
+        {
+          "image": "/images/uploads/project6-1.svg"
+        },
+        {
+          "image": "/images/uploads/project6-2.svg"
+        }
+      ]
+    }
+  ]
+}

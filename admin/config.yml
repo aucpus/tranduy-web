@@ -1,0 +1,82 @@
+backend:
+  name: github
+  repo: aucpus/tranduy-web
+  branch: main
+  commit_messages:
+    update: "Cập nhật {{collection}}: {{slug}}"
+
+locale: vi
+site_url: https://tranduy.id.vn
+display_url: https://tranduy.id.vn
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: settings
+    label: "Nội dung trang"
+    files:
+      - name: site
+        label: "Thông tin chung, menu & Information"
+        file: content/site.json
+        fields:
+          - { name: name, label: "Tên trên nút đen (góc trái)", widget: string }
+          - { name: logo_text, label: "Chữ lớn ở trang chủ", widget: string }
+          - { name: bio, label: "Giới thiệu (hiện khi rê chuột vào tên)", widget: text }
+          - { name: email, label: "Email", widget: string, required: false }
+          - { name: photo, label: "Ô vuông 1 (ảnh chân dung)", widget: image, required: false }
+          - { name: icon, label: "Ô vuông 2 (icon)", widget: image, required: false }
+          - { name: portfolio_label, label: "Tên nút Portfolio", widget: string }
+          - { name: info_label, label: "Tên nút Information", widget: string }
+          - { name: filter_all_label, label: "Chữ nút lọc 'Tất cả'", widget: string, default: "All" }
+          - name: nav_left
+            label: "Nút thêm ở menu trái"
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: "Chữ", widget: string }
+              - { name: url, label: "Link", widget: string }
+          - name: nav_right
+            label: "Nút ở menu phải (trước Information)"
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: "Chữ", widget: string }
+              - { name: url, label: "Link", widget: string }
+          - name: info_columns
+            label: "Trang Information – các cột"
+            widget: list
+            fields:
+              - { name: span, label: "Độ rộng cột (1–12, trang chia 12 phần)", widget: number, value_type: int, min: 1, max: 12, default: 2 }
+              - name: sections
+                label: "Mục trong cột"
+                widget: list
+                fields:
+                  - { name: title, label: "Tiêu đề (vd: SERVICES)", widget: string, required: false }
+                  - name: items
+                    label: "Dòng / link"
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: label, label: "Chữ", widget: string }
+                      - { name: url, label: "Link (để trống nếu không có)", widget: string, required: false }
+                  - { name: text, label: "Đoạn văn (link viết dạng [chữ](https://...))", widget: text, required: false }
+          - { name: seo_title, label: "Tiêu đề trên Google / tab trình duyệt", widget: string }
+          - { name: seo_description, label: "Mô tả trên Google", widget: text }
+
+      - name: projects
+        label: "Dự án (Portfolio)"
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: "Danh sách dự án (kéo thả để đổi thứ tự)"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Tên dự án", widget: string }
+              - { name: services, label: "Hạng mục (dùng cho bộ lọc, cách nhau dấu phẩy)", widget: list }
+              - { name: date, label: "Ngày", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+              - name: gallery
+                label: "Ảnh (ảnh đầu tiên là ảnh bìa)"
+                widget: list
+                fields:
+                  - { name: image, label: "Ảnh", widget: image }
