@@ -99,6 +99,90 @@
           "image": "/images/uploads/project6-2.svg"
         }
       ]
+    },
+    {
+      "title": "Instrument Cluster Redesign (concept)",
+      "services": [
+        "UI/UX",
+        "Automotive HMI"
+      ],
+      "date": "2026-09-10",
+      "gallery": []
+    },
+    {
+      "title": "EV Charging Flow – Mobile App",
+      "services": [
+        "UI/UX"
+      ],
+      "date": "2026-07-02",
+      "gallery": []
+    },
+    {
+      "title": "Head-up Display Motion Study",
+      "services": [
+        "Motion Design",
+        "Automotive HMI"
+      ],
+      "date": "2026-06-18",
+      "gallery": []
+    },
+    {
+      "title": "Freelance – Social Media Kit",
+      "services": [
+        "Graphic Design"
+      ],
+      "date": "2026-04-05",
+      "gallery": []
+    },
+    {
+      "title": "Event Opening Title",
+      "services": [
+        "Motion Design"
+      ],
+      "date": "2026-02-20",
+      "gallery": []
+    },
+    {
+      "title": "Coffee Shop Packaging",
+      "services": [
+        "Branding",
+        "Graphic Design"
+      ],
+      "date": "2025-11-12",
+      "gallery": []
+    },
+    {
+      "title": "Real Estate Launch Video",
+      "services": [
+        "Motion Design"
+      ],
+      "date": "2025-08-30",
+      "gallery": []
+    },
+    {
+      "title": "Landing Page – F8 Course Project",
+      "services": [
+        "Web Design"
+      ],
+      "date": "2025-05-14",
+      "gallery": []
+    },
+    {
+      "title": "Restaurant Menu & Signage",
+      "services": [
+        "Graphic Design"
+      ],
+      "date": "2024-12-03",
+      "gallery": []
+    },
+    {
+      "title": "Logo Animation Pack",
+      "services": [
+        "Motion Design",
+        "Branding"
+      ],
+      "date": "2024-09-21",
+      "gallery": []
     }
   ]
 }
