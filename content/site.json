@@ -3,9 +3,7 @@
   "logo_text": "Tran Duy",
   "bio": "is a graphic & motion designer moving into automotive HMI/UX, focusing on the driver experience. Available for freelance projects at",
   "email": "hello@tranduy.id.vn",
-  "seo_title": "Tran Duy – Graphic, Motion & HMI/UX Designer",
-  "seo_description": "Portfolio of Tran Duy: graphic design, motion design and automotive HMI/UX.",
-  "photo": "/images/uploads/photo.svg",
+  "photo": "/images/uploads/Ảnh 3x4.jpg",
   "icon": "/images/uploads/smiley.svg",
   "portfolio_label": "Design Portfolio",
   "info_label": "Information",
@@ -34,21 +32,27 @@
           "title": "SERVICES",
           "items": [
             {
-              "label": "Graphic Design"
+              "label": "Graphic Design",
+              "url": ""
             },
             {
-              "label": "Motion Design"
+              "label": "Motion Design",
+              "url": ""
             },
             {
-              "label": "UI/UX Design"
+              "label": "UI/UX Design",
+              "url": ""
             },
             {
-              "label": "Automotive HMI"
+              "label": "Automotive HMI",
+              "url": ""
             },
             {
-              "label": "Branding"
+              "label": "Branding",
+              "url": ""
             }
-          ]
+          ],
+          "text": ""
         },
         {
           "title": "FOLLOW",
@@ -65,7 +69,8 @@
               "label": "LinkedIn",
               "url": "https://www.linkedin.com/"
             }
-          ]
+          ],
+          "text": ""
         }
       ]
     },
@@ -76,29 +81,37 @@
           "title": "TOOLS",
           "items": [
             {
-              "label": "Adobe Illustrator"
+              "label": "Adobe Illustrator",
+              "url": ""
             },
             {
-              "label": "Adobe After Effects"
+              "label": "Adobe After Effects",
+              "url": ""
             },
             {
-              "label": "Figma"
+              "label": "Figma",
+              "url": ""
             },
             {
-              "label": "HTML / CSS"
+              "label": "HTML / CSS",
+              "url": ""
             }
-          ]
+          ],
+          "text": ""
         },
         {
           "title": "EDUCATION",
           "items": [
             {
-              "label": "College Diploma – Information Technology"
+              "label": "College Diploma – Information Technology",
+              "url": ""
             },
             {
-              "label": "HCMUTE – Wood & Interior Engineering (in progress)"
+              "label": "HCMUTE – Wood & Interior Engineering (in progress)",
+              "url": ""
             }
-          ]
+          ],
+          "text": ""
         }
       ]
     },
@@ -109,15 +122,19 @@
           "title": "FOCUS",
           "items": [
             {
-              "label": "Driver Experience"
+              "label": "Driver Experience",
+              "url": ""
             },
             {
-              "label": "In-car Interfaces"
+              "label": "In-car Interfaces",
+              "url": ""
             },
             {
-              "label": "Motion for UI"
+              "label": "Motion for UI",
+              "url": ""
             }
-          ]
+          ],
+          "text": ""
         }
       ]
     },
@@ -126,6 +143,7 @@
       "sections": [
         {
           "title": "ABOUT",
+          "items": [],
           "text": "I started as a graphic and motion designer, working daily with Illustrator and After Effects. Today I'm moving toward automotive HMI/UX: designing how drivers see, understand and interact with the car.\n\nI care about clear hierarchy, calm motion and interfaces that stay out of the way when the road needs your attention.\n\n[Email me](mailto:hello@tranduy.id.vn) for projects or a chat."
         }
       ]
@@ -135,9 +153,12 @@
       "sections": [
         {
           "title": "CREDITS",
+          "items": [],
           "text": "Design & development\nTran Duy\n\n© 2026 tranduy.id.vn"
         }
       ]
     }
-  ]
+  ],
+  "seo_title": "Tran Duy – Graphic, Motion & HMI/UX Designer",
+  "seo_description": "Portfolio of Tran Duy: graphic design, motion design and automotive HMI/UX."
 }
