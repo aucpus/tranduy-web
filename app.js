@@ -54,6 +54,8 @@
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitLogo);
   setTimeout(fitLogo, 300);
+  // bảo vệ ảnh cá nhân: chặn chuột phải / kéo thả ảnh ở trang chủ
+  document.querySelectorAll('.square').forEach(sq => ['contextmenu', 'dragstart'].forEach(ev => sq.addEventListener(ev, e => e.preventDefault())));
   if (site.photo) $('#photo').src = site.photo; else $('#photo').parentNode.remove();
   if (site.icon) $('#icon').src = site.icon; else $('#icon').parentNode.remove();
 

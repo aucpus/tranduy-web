@@ -23,7 +23,7 @@ collections:
           - { name: logo_text, label: "Chữ lớn ở trang chủ", widget: string }
           - { name: bio, label: "Giới thiệu (hiện khi rê chuột vào tên)", widget: text }
           - { name: email, label: "Email", widget: string, required: false }
-          - { name: photo, label: "Ô vuông 1 (ảnh chân dung)", widget: image, required: false }
+          - { name: photo, label: "Ô vuông 1 (ảnh chân dung – nên dùng ảnh vuông ~300×300px)", widget: image, required: false }
           - { name: icon, label: "Ô vuông 2 (icon)", widget: image, required: false }
           - { name: portfolio_label, label: "Tên nút Portfolio", widget: string }
           - { name: info_label, label: "Tên nút Information", widget: string }

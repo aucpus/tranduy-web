@@ -2,3 +2,8 @@
   for = "/content/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, noimageindex"
