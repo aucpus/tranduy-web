@@ -76,7 +76,8 @@ collections:
               - { name: services, label: "Hạng mục (dùng cho bộ lọc, cách nhau dấu phẩy)", widget: list }
               - { name: date, label: "Ngày", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
               - name: gallery
-                label: "Ảnh (ảnh đầu tiên là ảnh bìa)"
+                label: "Ảnh (ảnh đầu tiên là ảnh bìa). Để trống = chỉ hiện trong danh sách bên dưới, không hiện ở lưới ảnh"
                 widget: list
+                required: false
                 fields:
                   - { name: image, label: "Ảnh", widget: image }

@@ -25,9 +25,10 @@
     </div>
   </nav>
 
-  <main class="container">
-    <!-- HOME -->
-    <section class="view view--home is-active" id="homeView">
+  <main class="container" id="container">
+   <div class="flipper">
+    <!-- HOME (mặt trước) -->
+    <section class="front" id="homeView">
       <div class="home">
         <h1 class="logo" id="logo" aria-label="">
           <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg"><text id="logoText" x="0" y="0"></text></svg>
@@ -39,23 +40,20 @@
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section class="view view--portfolio" id="portfolioView">
+    <!-- PORTFOLIO (mặt sau) -->
+    <section class="back" id="portfolioView">
       <div class="controls">
         <div class="filters" id="filters"></div>
-        <div class="viewswitch">
-          <button class="filterButton active" id="btnGrid">Grid</button>
-          <button class="filterButton" id="btnList">List</button>
-        </div>
       </div>
-      <div id="grid" class="grid fade-in"></div>
-      <div id="list" class="list" hidden></div>
+      <div id="grid" class="grid"></div>
+      <div id="list" class="list"></div>
     </section>
 
-    <!-- INFORMATION -->
-    <section class="view view--info" id="infoView">
-      <div class="info-grid fade-in" id="infoGrid"></div>
+    <!-- INFORMATION (mặt sau) -->
+    <section class="back" id="infoView">
+      <div class="info-grid" id="infoGrid"></div>
     </section>
+   </div>
   </main>
 
   <script src="/app.js"></script>

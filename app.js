@@ -130,6 +130,7 @@
       el('div', { class: 'usecredits' }, el('h2', {}, p.title, el('span', { class: 'studiocredit' }, (p.services || []).join(', '))))
     );
     b._p = p;
+    b._hasImg = imgs.length > 0;
     b._ready = new Promise(res => {
       const first = b.querySelector('img');
       if (!first) return res();
@@ -142,7 +143,7 @@
   const colCount = () => innerWidth <= 640 ? 1 : innerWidth <= 900 ? 2 : 3;
   let lastCols = 0;
   function layout() {
-    const visible = blocks.filter(b => !current || (b._p.services || []).includes(current));
+    const visible = blocks.filter(b => b._hasImg && (!current || (b._p.services || []).includes(current)));
     const n = colCount(); lastCols = n;
     grid.innerHTML = '';
     const cols = Array.from({ length: n }, () => { const c = el('div', { class: 'grid__col' }); grid.append(c); c._h = 0; return c; });
@@ -175,13 +176,30 @@
   renderList();
   addEventListener('resize', () => { if (colCount() !== lastCols) layout(); });
 
-  $('#btnGrid').onclick = () => { grid.hidden = false; list.hidden = true; $('#btnGrid').classList.add('active'); $('#btnList').classList.remove('active'); };
-  $('#btnList').onclick = () => { grid.hidden = true; list.hidden = false; $('#btnList').classList.add('active'); $('#btnGrid').classList.remove('active'); };
-
-  /* ---------- ROUTING ---------- */
-  const views = { home: '#homeView', portfolio: '#portfolioView', info: '#infoView' };
+  /* ---------- ROUTING + HIỆU ỨNG LẬT ---------- */
+  const container = $('#container');
+  const backs = { portfolio: $('#portfolioView'), info: $('#infoView') };
+  const setFrontHeight = () => {
+    const top = container.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(container).paddingTop);
+    container.style.setProperty('--front-h', `${innerHeight - top - innerHeight * 0.02}px`);
+  };
+  setFrontHeight();
+  addEventListener('resize', setFrontHeight);
+  let hideTimer;
   function go(name, push = true) {
-    Object.entries(views).forEach(([k, sel]) => $(sel).classList.toggle('is-active', k === name));
+    clearTimeout(hideTimer);
+    if (name === 'home') {
+      container.classList.remove('flipped');
+      Object.values(backs).forEach(b => b.classList.remove('is-active'));
+      // để mặt sau mờ dần trong lúc lật rồi mới ẩn
+      hideTimer = setTimeout(() => Object.values(backs).forEach(b => b.classList.remove('is-shown')), 600);
+    } else {
+      Object.entries(backs).forEach(([k, b]) => {
+        b.classList.toggle('is-shown', k === name);
+        b.classList.toggle('is-active', k === name);
+      });
+      container.classList.add('flipped');
+    }
     document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === name));
     $('#bio').classList.toggle('topnav__bio--expandable', name !== 'portfolio');
     if (push) {
@@ -190,7 +208,7 @@
       if (name !== 'portfolio') u.searchParams.delete('service');
       history.pushState(null, '', u);
     }
-    if (name === 'home') fitLogo();
+    if (name === 'home') { fitLogo(); setFrontHeight(); }
     if (name === 'portfolio') layout();
     scrollTo(0, 0);
   }
