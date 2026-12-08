@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Design Y tế</title>
+<meta name="claude:search" content="Khoá tự học Product Design 20 tuần cho ứng dụng và web ngành dược, bệnh viện, chia thành 7 module. Mỗi module mở riêng khi bấm vào, có bài giảng, sơ đồ minh hoạ màu sắc, bài tập có ô đánh dấu tiến độ. Giống một bộ giáo trình có thẻ phân màu hoặc một trang khoá học online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and clear like a well-made course binder
+   IDEA a ring binder of a hospital training course: each module is a coloured divider tab
+   PICTURE a 20-week roadmap strip of coloured module tabs; each module opens with its own diagram
+   COLOUR deep clinical blue hero, white ground, seven tab colours, red cross accent
+   TYPE Be Vietnam Pro 800 display + Be Vietnam Pro text
+   LAYOUT hero with title left of a full-width roadmap strip; tab grid; one module at a time; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1420);--ink:light-dark(#14202e,#e8eef6);--soft:light-dark(#566578,#a7b4c4);--line:light-dark(#dde3ea,#26324a);--card:light-dark(#f5f7fa,#162033);--hero:#0b3d91;--hero2:#0a2f6e;--cross:#e5383b;
+--c1:#3b4cca;--c2:#e4572e;--c3:#c98a00;--c4:#0f8b8d;--c5:#c2367a;--c6:#6b4fbb;--c7:#1f7a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cross);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--hero),var(--hero2));color:#fff;padding:clamp(28px,4vw,56px) 0 clamp(24px,3vw,40px)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:600;color:#cfe0ff}
+.brand svg{flex:none}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{color:#d8e5fb;max-width:60ch;margin:14px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1}
+.fact span{font-size:14px;color:#cfe0ff}
+.road{margin-top:clamp(24px,3vw,36px)}
+.road h2{font-size:16px;font-weight:600;color:#cfe0ff;margin-bottom:10px}
+.strip{display:flex;gap:4px;border-radius:12px;overflow:hidden}
+.seg{text-decoration:none;flex:var(--w) 1 0;min-height:86px;padding:10px 10px 8px;border:0;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.seg:hover{transform:translateY(-3px)}
+.seg b{font-size:13px;font-weight:600;opacity:.9}
+.seg span{font-size:14px;font-weight:600;line-height:1.25}
+.weeks{display:flex;justify-content:space-between;font-size:13px;color:#cfe0ff;margin-top:6px}
+.miles{display:flex;gap:4px;margin-top:8px}
+.mile{flex:var(--w) 1 0;font-size:13px;color:#fff;display:flex;gap:6px;align-items:flex-start}
+.mile i{flex:none;width:10px;height:10px;margin-top:5px;transform:rotate(45deg);background:#fff}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.strip{flex-direction:column}.seg{min-height:0;flex-direction:row;align-items:center;gap:10px;justify-content:flex-start}.seg b{flex:none;width:72px}.weeks,.miles{display:none}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff"/><path d="M13 7h8v6h6v8h-6v6h-8v-6H7v-8h6z" fill="#e5383b"/></svg>Giáo trình tự học của Duy</div>
+    <h1>Product Design cho ứng dụng dược và bệnh viện</h1>
+    <p>20 tuần, 7 module, 2 dự án capstone. Bấm vào một module để mở riêng bài học, hình minh hoạ và bài tập của module đó.</p>
+   </div>
+   <div class="facts">
+    <div class="fact"><b>20</b><span>tuần, 10–12 giờ mỗi tuần</span></div>
+    <div class="fact"><b>7</b><span>module có bài tập</span></div>
+    <div class="fact"><b id="pct">0%</b><span>bài tập đã xong</span></div>
+   </div>
+  </div>
+  <div class="road">
+   <h2>Lộ trình 20 tuần, bấm để mở module</h2>
+   <div class="strip">
+    <a class="seg" href="#m1" style="--w:2;background:var(--c1)"><b>Tuần 1–2</b><span>M1 Nền tảng</span></a>
+    <a class="seg" href="#m2" style="--w:2;background:var(--c2)"><b>Tuần 3–4</b><span>M2 Ngành y tế</span></a>
+    <a class="seg" href="#m3" style="--w:3;background:var(--c3)"><b>Tuần 5–7</b><span>M3 Nghiên cứu</span></a>
+    <a class="seg" href="#m4" style="--w:2;background:var(--c4)"><b>Tuần 8–9</b><span>M4 Kiến trúc & flow</span></a>
+    <a class="seg" href="#m5" style="--w:3;background:var(--c5)"><b>Tuần 10–12</b><span>M5 UI & design system</span></a>
+    <a class="seg" href="#m6" style="--w:2;background:var(--c6)"><b>Tuần 13–14</b><span>M6 Prototype & test</span></a>
+    <a class="seg" href="#m7" style="--w:6;background:var(--c7)"><b>Tuần 15–20</b><span>M7 Capstone 2 & portfolio</span></a>
+   </div>
+   <div class="miles">
+    <div class="mile" style="--w:4"><i></i>Mốc 1: bản đồ hành trình</div>
+    <div class="mile" style="--w:5"><i></i>Mốc 2: user flow + wireframe</div>
+    <div class="mile" style="--w:5"><i></i>Mốc 3: prototype đã test</div>
+    <div class="mile" style="--w:6"><i></i>Mốc 4: portfolio online</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.view{padding:clamp(28px,4vw,52px) 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3vw,34px);font-weight:800}
+.sec-h p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.tab{background:var(--c);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.tab b{font-size:28px;font-weight:800;line-height:1}
+.tab span{font-size:13px;font-weight:600;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:19px;font-weight:700}
+.cb p{margin:0;color:var(--soft);font-size:15px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:auto}
+.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.prog{font-size:13px;color:var(--soft)}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.how{border-top:4px solid var(--hero);padding:12px 2px 0}
+.how b{display:block;font-size:17px}
+.how span{color:var(--soft);font-size:15px}
+.rule{margin-top:20px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--cross) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--cross) 35%,var(--bg))}
+@media(max-width:720px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="home" class="view">
+ <div class="wrap">
+  <div class="sec-h"><h2>7 module của khoá học</h2><p>Mỗi thẻ là một phần, bấm để mở.</p></div>
+  <div class="grid">
+   <a class="card" href="#m1" style="--c:var(--c1)"><div class="tab"><b>M1</b><span>Tuần 1–2</span></div><div class="cb"><h3>Nền tảng Product Design</h3><p>Vai trò Product Designer, quy trình Double Diamond, problem statement.</p><div class="bar"><i data-bar="m1"></i></div><div class="prog" data-prog="m1"></div></div></a>
+   <a class="card" href="#m2" style="--c:var(--c2)"><div class="tab"><b>M2</b><span>Tuần 3–4</span></div><div class="cb"><h3>Hiểu ngành dược và bệnh viện</h3><p>Các bên liên quan, hành trình bệnh nhân, thuật ngữ, dữ liệu nhạy cảm.</p><div class="bar"><i data-bar="m2"></i></div><div class="prog" data-prog="m2"></div></div></a>
+   <a class="card" href="#m3" style="--c:var(--c3)"><div class="tab"><b>M3</b><span>Tuần 5–7</span></div><div class="cb"><h3>Nghiên cứu người dùng</h3><p>Phỏng vấn, quan sát, affinity map, persona, Jobs To Be Done.</p><div class="bar"><i data-bar="m3"></i></div><div class="prog" data-prog="m3"></div></div></a>
+   <a class="card" href="#m4" style="--c:var(--c4)"><div class="tab"><b>M4</b><span>Tuần 8–9</span></div><div class="cb"><h3>Kiến trúc thông tin & user flow</h3><p>Sitemap, card sorting, user flow có nhánh, wireframe low-fi.</p><div class="bar"><i data-bar="m4"></i></div><div class="prog" data-prog="m4"></div></div></a>
+   <a class="card" href="#m5" style="--c:var(--c5)"><div class="tab"><b>M5</b><span>Tuần 10–12</span></div><div class="cb"><h3>UI & design system y tế</h3><p>Nguyên tắc UI an toàn, màu có ngữ nghĩa, accessibility, design system.</p><div class="bar"><i data-bar="m5"></i></div><div class="prog" data-prog="m5"></div></div></a>
+   <a class="card" href="#m6" style="--c:var(--c6)"><div class="tab"><b>M6</b><span>Tuần 13–14</span></div><div class="cb"><h3>Prototype & kiểm thử</h3><p>Prototype Figma, usability test 5 người, đo số liệu trước và sau.</p><div class="bar"><i data-bar="m6"></i></div><div class="prog" data-prog="m6"></div></div></a>
+   <a class="card" href="#m7" style="--c:var(--c7)"><div class="tab"><b>M7</b><span>Tuần 15–20</span></div><div class="cb"><h3>Capstone 2 & portfolio</h3><p>Cấp phát thuốc nội trú, viết case study, portfolio và ứng tuyển.</p><div class="bar"><i data-bar="m7"></i></div><div class="prog" data-prog="m7"></div></div></a>
+   <a class="card" href="#tai-lieu" style="--c:#45556c"><div class="tab"><b>Tài liệu</b><span>Dùng suốt khoá</span></div><div class="cb"><h3>Sách, khoá học, công cụ</h3><p>14 nguồn học chọn lọc, ghi rõ dùng cho module nào.</p></div></a>
+  </div>
+
+  <div class="sec-h" style="margin-top:44px"><h2>Nhịp học mỗi tuần</h2><p>Khoảng 10–12 giờ, bên cạnh công việc.</p></div>
+  <div class="howto">
+   <div class="how"><b>2–3 giờ</b><span>Đọc bài giảng của tuần và tài liệu kèm theo.</span></div>
+   <div class="how"><b>5–6 giờ</b><span>Làm bài tập, áp thẳng vào dự án capstone.</span></div>
+   <div class="how"><b>1 giờ</b><span>Ghi quyết định thiết kế vào file Design log.</span></div>
+   <div class="how"><b>1–2 giờ</b><span>Xin góp ý từ cộng đồng UI/UX hoặc mentor ADPList.</span></div>
+  </div>
+  <div class="rule"><b>Quy tắc học:</b> làm nhiều hơn xem. Mỗi tuần phải có ít nhất một sản phẩm cụ thể: file Figma, bảng nghiên cứu hoặc prototype.</div>
+
+  <div class="sec-h" style="margin-top:44px"><h2>Hai dự án capstone</h2><p>Thứ làm portfolio khác số đông.</p></div>
+  <div class="howto" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+   <div class="how" style="border-color:var(--c1)"><b>Capstone 1 · tuần 2–14 · mobile</b><span>App giúp người chăm sóc quản lý thuốc và lịch khám cho 2–3 người thân bệnh mãn tính: thêm đơn bằng ảnh, cảnh báo trùng hoặc tương tác thuốc, chia sẻ với người nhà.</span></div>
+   <div class="how" style="border-color:var(--c7)"><b>Capstone 2 · tuần 15–18 · desktop + tablet</b><span>Hệ thống cấp phát thuốc nội trú cho bác sĩ, dược sĩ và điều dưỡng, có bước kiểm tra "5 đúng" tại giường bệnh.</span></div>
+  </div>
+ </div>
+</main>
+
+<style>
+.mod{padding:0 0 clamp(32px,4vw,56px)}
+.mhead{background:var(--c);color:#fff;padding:clamp(22px,3vw,36px) 0}
+.crumb{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.18);margin-bottom:16px}
+.mhead h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+.mhead p{margin:10px 0 0;max-width:68ch;color:rgba(255,255,255,.92);font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:14px;font-weight:600;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.toc a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.toc a:hover{border-color:var(--c);color:var(--c)}
+.les{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-top:12px}
+.lesson{padding:26px 0;border-bottom:1px solid var(--line)}
+.lesson h3{font-size:clamp(21px,2.4vw,26px);font-weight:700;margin-bottom:12px;display:flex;gap:12px;align-items:baseline}
+.lesson h3 small{flex:none;font-size:15px;font-weight:700;color:#fff;background:var(--c);padding:2px 10px;border-radius:8px}
+.lesson p{max-width:75ch;margin:8px 0}
+.lesson ul,.lesson ol{max-width:75ch;padding-left:22px;margin:8px 0}
+.lesson li{margin:5px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,22px);margin:16px 0;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+.fig figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--c) 12%,var(--bg));font-weight:600}
+tr:last-child td{border-bottom:0}
+.example{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--bg));padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0;max-width:80ch}
+.tasks{background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 35%,var(--bg));border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-top:28px}
+.tasks h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.tasks label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--c) 35%,var(--bg));cursor:pointer}
+.tasks label:last-child{border-bottom:0}
+.tasks input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--c)}
+.tasks input:checked+span{color:var(--soft);text-decoration:line-through}
+.ms{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--c);padding:1px 8px;border-radius:6px;margin-right:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px;border:1px solid var(--line);min-height:44px}
+.pager a:hover{border-color:var(--c);color:var(--c)}
+.js .mod,.js .lib{display:none}
+.js .mod.on,.js .lib.on{display:block}
+.js .off{display:none}
+svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.st{fill:var(--ink)}.sq{fill:var(--soft)}.sl{stroke:var(--soft);fill:none}.sb{fill:var(--bg);stroke:var(--soft)}
+</style>
+
+<section class="mod" id="m1" style="--c:var(--c1)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M1 · Nền tảng Product Design</h2><p>Product Designer chịu trách nhiệm cả vấn đề lẫn giao diện: vì sao tính năng tồn tại, ai dùng, và đo thành công bằng gì.</p><div class="meta"><span>Tuần 1–2</span><span>3 bài học</span><span>3 bài tập</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m1-1">1.1 Ba vai trò thiết kế</a><a href="#m1-2">1.2 Double Diamond</a><a href="#m1-3">1.3 Problem statement</a><a href="#m1-t">Bài tập</a></nav>
+  <div class="lesson" id="m1-1"><h3><small>1.1</small>Product Designer khác Graphic Designer thế nào</h3>
+   <div class="tbl"><table><thead><tr><th></th><th>Graphic Designer</th><th>UI/UX Designer</th><th>Product Designer</th></tr></thead><tbody>
+   <tr><td><b>Câu hỏi chính</b></td><td>Trông có đẹp, đúng thương hiệu?</td><td>Người dùng có dùng được không?</td><td>Sản phẩm có giải quyết đúng vấn đề và tạo giá trị không?</td></tr>
+   <tr><td><b>Đầu ra</b></td><td>Ảnh, banner, bộ nhận diện</td><td>Màn hình, flow</td><td>Màn hình + quyết định + số đo hiệu quả</td></tr>
+   <tr><td><b>Làm việc với</b></td><td>Marketing</td><td>Dev</td><td>PM, Dev, nghiệp vụ (bác sĩ, dược sĩ)</td></tr></tbody></table></div>
+   <p>Nền đồ hoạ, Illustrator, After Effects và HTML/CSS của Duy là lợi thế sẵn có. Phần cần học thêm là tư duy giải quyết vấn đề.</p>
+  </div>
+  <div class="lesson" id="m1-2"><h3><small>1.2</small>Quy trình Double Diamond</h3>
+   <p>Mọi dự án trong khoá đi theo 4 bước. Lỗi hay gặp nhất của người mới là nhảy thẳng vào vẽ giao diện (bước 3) và bỏ qua bước 1–2.</p>
+   <figure class="fig"><svg viewBox="0 0 760 270" role="img" aria-label="Double Diamond">
+    <text x="184" y="30" text-anchor="middle" class="sq" font-size="14" font-weight="700">LÀM ĐÚNG VẤN ĐỀ</text><text x="576" y="30" text-anchor="middle" class="sq" font-size="14" font-weight="700">LÀM ĐÚNG GIẢI PHÁP</text>
+    <polygon points="24,130 184,50 344,130 184,210" fill="#3b4cca" fill-opacity=".14" stroke="#3b4cca" stroke-width="2"/>
+    <polygon points="416,130 576,50 736,130 576,210" fill="#e4572e" fill-opacity=".14" stroke="#e4572e" stroke-width="2"/>
+    <line x1="184" y1="50" x2="184" y2="210" class="sl" stroke-dasharray="4 4"/><line x1="576" y1="50" x2="576" y2="210" class="sl" stroke-dasharray="4 4"/>
+    <text x="110" y="136" text-anchor="middle" class="st" font-size="16" font-weight="700">Khám phá</text><text x="258" y="136" text-anchor="middle" class="st" font-size="16" font-weight="700">Xác định</text>
+    <text x="502" y="136" text-anchor="middle" class="st" font-size="16" font-weight="700">Phát triển</text><text x="650" y="136" text-anchor="middle" class="st" font-size="16" font-weight="700">Chuyển giao</text>
+    <path d="M346 130H410" stroke="#e5383b" stroke-width="3"/><path d="M402 124l10 6-10 6z" fill="#e5383b"/><text x="380" y="116" text-anchor="middle" class="st" font-size="14" font-weight="700">Đề bài</text>
+    <text x="104" y="244" text-anchor="middle" class="sq" font-size="14">Nghiên cứu, mở rộng</text><text x="264" y="244" text-anchor="middle" class="sq" font-size="14">Chọn đúng vấn đề</text>
+    <text x="496" y="244" text-anchor="middle" class="sq" font-size="14">Nhiều ý tưởng</text><text x="656" y="244" text-anchor="middle" class="sq" font-size="14">Test, hoàn thiện</text>
+   </svg><figcaption>Hai lần mở rộng rồi thu hẹp: tìm đúng vấn đề trước, sau đó mới tìm giải pháp.</figcaption></figure>
+  </div>
+  <div class="lesson" id="m1-3"><h3><small>1.3</small>Viết problem statement và How Might We</h3>
+   <ul><li><b>Công thức:</b> [Người dùng] cần [làm việc gì] vì [insight], nhưng hiện tại [rào cản].</li><li><b>How Might We:</b> đổi vấn đề thành câu hỏi mở để bắt đầu tìm ý tưởng.</li></ul>
+   <div class="example"><b>Ví dụ:</b> Người cao tuổi bị tiểu đường cần uống đúng 3 loại thuốc mỗi ngày vì sợ biến chứng, nhưng hiện tại hay quên liều buổi trưa và không đọc được chữ nhỏ trên vỉ thuốc.<br><b>HMW:</b> Làm sao để người cao tuổi nhớ liều buổi trưa mà không cần đọc chữ?</div>
+  </div>
+  <div class="tasks" id="m1-t"><h3>Bài tập module 1</h3>
+   <label><input type="checkbox" data-k="m1-a"><span>Tải 2 app y tế đang có tại Việt Nam, chụp luồng chính, ghi 3 điểm tốt và 3 điểm gây khó chịu.</span></label>
+   <label><input type="checkbox" data-k="m1-b"><span>Viết 3 problem statement và 3 câu How Might We cho mảng dược/bệnh viện.</span></label>
+   <label><input type="checkbox" data-k="m1-c"><span>Chốt đề bài capstone 1: app cho người chăm sóc người thân bệnh mãn tính (đề bài đầy đủ ở M7).</span></label>
+  </div>
+  <div class="pager"><a href="#">← Tất cả module</a><a href="#m2">M2 · Hiểu ngành y tế →</a></div>
+ </div>
+</section>
+
+<section class="mod" id="m2" style="--c:var(--c2)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M2 · Hiểu ngành dược và bệnh viện</h2><p>Trong y tế, thiết kế sai có thể gây hại thật như uống nhầm liều hoặc phát nhầm thuốc, nên phải hiểu nghiệp vụ trước khi vẽ.</p><div class="meta"><span>Tuần 3–4</span><span>4 bài học</span><span>Mốc 1</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m2-1">2.1 Các bên liên quan</a><a href="#m2-2">2.2 Hành trình bệnh nhân</a><a href="#m2-3">2.3 Thuật ngữ</a><a href="#m2-4">2.4 Dữ liệu nhạy cảm</a><a href="#m2-t">Bài tập</a></nav>
+  <div class="lesson" id="m2-1"><h3><small>2.1</small>Các bên liên quan</h3>
+   <div class="tbl"><table><thead><tr><th>Người dùng</th><th>Họ cần gì</th><th>Đặc điểm khi thiết kế</th></tr></thead><tbody>
+   <tr><td><b>Bệnh nhân</b></td><td>Đặt lịch, xem kết quả, nhớ uống thuốc</td><td>Nhiều người lớn tuổi, đang lo lắng, ít rành công nghệ</td></tr>
+   <tr><td><b>Người nhà</b></td><td>Theo dõi, đặt lịch hộ, thanh toán</td><td>Quản lý nhiều hồ sơ (bố mẹ, con)</td></tr>
+   <tr><td><b>Bác sĩ</b></td><td>Xem bệnh sử nhanh, kê đơn đúng</td><td>Rất ít thời gian, cần giao diện dày thông tin</td></tr>
+   <tr><td><b>Điều dưỡng</b></td><td>Theo dõi bệnh nhân, cho dùng thuốc, ghi chép</td><td>Dùng máy tính bảng, vừa đi vừa thao tác</td></tr>
+   <tr><td><b>Dược sĩ</b></td><td>Duyệt và cấp phát thuốc, quản lý tồn kho</td><td>Sai một con số là sai liều; cần kiểm tra chéo</td></tr>
+   <tr><td><b>Quản lý</b></td><td>Báo cáo, doanh thu, hiệu suất</td><td>Dashboard, số liệu tổng hợp</td></tr></tbody></table></div>
+  </div>
+  <div class="lesson" id="m2-2"><h3><small>2.2</small>Hành trình bệnh nhân</h3>
+   <p>Mỗi bước có nỗi đau riêng. Product Designer chọn đúng bước để can thiệp, không cố giải quyết tất cả.</p>
+   <figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Hành trình bệnh nhân 7 bước">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97a8"/></marker></defs>
+    <g class="sl" stroke-width="1.5" marker-end="url(#a2)"><path d="M184 60H206"/><path d="M368 60H390"/><path d="M552 60H574"/><path d="M656 100V172"/><path d="M576 214H554"/><path d="M392 214H370"/></g>
+    <path d="M288 174V102" stroke="#e4572e" stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M282 108l6-10 6 10z" fill="#e4572e"/><text x="298" y="144" class="st" font-size="14" font-weight="700">tái khám</text>
+    <g font-size="14"><rect x="24" y="20" width="160" height="80" rx="10" class="sb"/><text x="38" y="46" class="st" font-weight="700">1. Có triệu chứng</text><text x="38" y="68" class="sq">Tự tra trên mạng,</text><text x="38" y="86" class="sq">lo, thiếu tin cậy</text>
+    <rect x="208" y="20" width="160" height="80" rx="10" fill="#e4572e" fill-opacity=".14" stroke="#e4572e" stroke-width="2"/><text x="222" y="46" class="st" font-weight="700">2. Đặt lịch khám</text><text x="222" y="68" class="sq">Không rõ khoa nào,</text><text x="222" y="86" class="sq">gọi tổng đài lâu</text>
+    <rect x="392" y="20" width="160" height="80" rx="10" class="sb"/><text x="406" y="46" class="st" font-weight="700">3. Tiếp đón, chờ</text><text x="406" y="68" class="sq">Xếp hàng nhiều lần,</text><text x="406" y="86" class="sq">không rõ chờ bao lâu</text>
+    <rect x="576" y="20" width="160" height="80" rx="10" class="sb"/><text x="590" y="46" class="st" font-weight="700">4. Khám, xét nghiệm</text><text x="590" y="68" class="sq">Qua nhiều phòng,</text><text x="590" y="86" class="sq">khó tìm đường</text>
+    <rect x="576" y="174" width="160" height="80" rx="10" class="sb"/><text x="590" y="200" class="st" font-weight="700">5. Kê đơn thuốc</text><text x="590" y="222" class="sq">Không hiểu cách dùng,</text><text x="590" y="240" class="sq">đơn khó đọc</text>
+    <rect x="392" y="174" width="160" height="80" rx="10" class="sb"/><text x="406" y="200" class="st" font-weight="700">6. Nhận thuốc, BHYT</text><text x="406" y="222" class="sq">Thủ tục rối,</text><text x="406" y="240" class="sq">nhiều quầy</text>
+    <rect x="208" y="174" width="160" height="80" rx="10" fill="#e4572e" fill-opacity=".14" stroke="#e4572e" stroke-width="2"/><text x="222" y="200" class="st" font-weight="700">7. Điều trị tại nhà</text><text x="222" y="222" class="sq">Quên liều thuốc,</text><text x="222" y="240" class="sq">quên tái khám</text>
+    <rect x="24" y="196" width="16" height="16" rx="4" fill="#e4572e" fill-opacity=".14" stroke="#e4572e" stroke-width="2"/><text x="48" y="209" class="sq">Capstone 1 nhắm</text><text x="48" y="228" class="sq">vào bước 2 và 7</text></g>
+   </svg><figcaption>7 bước khám chữa bệnh và nỗi đau ở từng bước. Ô màu là nơi capstone 1 can thiệp.</figcaption></figure>
+  </div>
+  <div class="lesson" id="m2-3"><h3><small>2.3</small>Thuật ngữ cần biết</h3>
+   <div class="tbl"><table><thead><tr><th>Thuật ngữ</th><th>Nghĩa</th><th>Dùng ở đâu</th></tr></thead><tbody>
+   <tr><td><b>HIS / LIS / PACS</b></td><td>Hệ thống quản lý bệnh viện / xét nghiệm / hình ảnh chẩn đoán</td><td>Bối cảnh chung</td></tr>
+   <tr><td><b>EMR</b></td><td>Bệnh án điện tử</td><td>Bối cảnh chung</td></tr>
+   <tr><td><b>Thuốc kê đơn / OTC</b></td><td>Thuốc cần đơn / thuốc không cần đơn</td><td>Luồng mua thuốc</td></tr>
+   <tr><td><b>GPP</b></td><td>Chuẩn thực hành tốt nhà thuốc</td><td>Nhà thuốc</td></tr>
+   <tr><td><b>BHYT</b></td><td>Bảo hiểm y tế</td><td>Thanh toán, đăng ký khám</td></tr>
+   <tr><td><b>Lô, hạn dùng, FEFO</b></td><td>Hết hạn trước thì xuất trước</td><td>Kho thuốc</td></tr>
+   <tr><td><b>Tương tác thuốc</b></td><td>Hai thuốc dùng chung gây hại, hoặc hai tên thương mại cùng một hoạt chất</td><td>Capstone 1</td></tr>
+   <tr><td><b>Y lệnh</b></td><td>Chỉ định thuốc của bác sĩ cho bệnh nhân nội trú</td><td>Capstone 2</td></tr>
+   <tr><td><b>5 đúng</b></td><td>Đúng người bệnh, đúng thuốc, đúng liều, đúng đường dùng, đúng giờ</td><td>Capstone 2</td></tr></tbody></table></div>
+  </div>
+  <div class="lesson" id="m2-4"><h3><small>2.4</small>Dữ liệu nhạy cảm</h3>
+   <ul><li>Thông tin sức khoẻ là dữ liệu cá nhân nhạy cảm: cần bước xin đồng ý rõ ràng, ẩn nội dung trên màn hình khoá, tự đăng xuất trên máy dùng chung.</li><li>Tra văn bản mới nhất về bảo vệ dữ liệu cá nhân và bệnh án điện tử trên Thư viện Pháp luật trước khi viết case study, vì quy định thay đổi thường xuyên.</li></ul>
+  </div>
+  <div class="tasks" id="m2-t"><h3>Bài tập module 2</h3>
+   <label><input type="checkbox" data-k="m2-a"><span>Vẽ sơ đồ các bên liên quan cho đề bài capstone 1.</span></label>
+   <label><input type="checkbox" data-k="m2-b"><span><i class="ms">Mốc 1</i>Vẽ bản đồ hành trình một tuần của người chăm sóc người thân bệnh mãn tính: đi khám, mua thuốc, chia thuốc, nhắc uống, báo tình hình cho anh chị em. Mỗi bước ghi hành động, cảm xúc, nỗi đau, cơ hội.</span></label>
+  </div>
+  <div class="pager"><a href="#m1">← M1 · Nền tảng</a><a href="#m3">M3 · Nghiên cứu →</a></div>
+ </div>
+</section>
+
+<section class="mod" id="m3" style="--c:var(--c3)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M3 · Nghiên cứu người dùng</h2><p>Phỏng vấn 5 người đúng đối tượng thường đủ để phát hiện phần lớn vấn đề chính. Không cần khảo sát hàng trăm người.</p><div class="meta"><span>Tuần 5–7</span><span>3 bài học</span><span>3 bài tập</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m3-1">3.1 Chọn phương pháp</a><a href="#m3-2">3.2 Kịch bản phỏng vấn</a><a href="#m3-3">3.3 Tổng hợp dữ liệu</a><a href="#m3-t">Bài tập</a></nav>
+  <div class="lesson" id="m3-1"><h3><small>3.1</small>Chọn phương pháp</h3>
+   <div class="tbl"><table><thead><tr><th>Phương pháp</th><th>Khi nào dùng</th><th>Số người</th><th>Ví dụ trong y tế</th></tr></thead><tbody>
+   <tr><td><b>Phỏng vấn sâu</b></td><td>Hiểu lý do, cảm xúc</td><td>5–8</td><td>Hỏi người nhà về lần lo thuốc cho bố mẹ gần nhất</td></tr>
+   <tr><td><b>Quan sát</b></td><td>Thấy người ta làm thật</td><td>2–3 buổi</td><td>Ngồi 1 giờ ở nhà thuốc, ghi cách dược sĩ tra và lấy thuốc</td></tr>
+   <tr><td><b>Khảo sát</b></td><td>Đo độ phổ biến của vấn đề đã biết</td><td>30+</td><td>Bao nhiêu % người từng quên liều trong tuần</td></tr>
+   <tr><td><b>Phân tích đối thủ</b></td><td>Xem thị trường đang làm gì</td><td>3–5 app</td><td>So sánh luồng thêm thuốc của các app</td></tr>
+   <tr><td><b>Đọc đánh giá app</b></td><td>Dữ liệu nhanh, miễn phí</td><td>50–100</td><td>Lọc đánh giá 1–2 sao trên App Store, Google Play</td></tr></tbody></table></div>
+  </div>
+  <div class="lesson" id="m3-2"><h3><small>3.2</small>Kịch bản phỏng vấn mẫu (30 phút)</h3>
+   <figure class="fig"><svg viewBox="0 0 760 120" role="img" aria-label="5 phần của buổi phỏng vấn">
+    <g font-size="14"><rect x="0" y="20" width="76" height="56" rx="8" fill="#c98a00" fill-opacity=".25"/><rect x="80" y="20" width="126" height="56" rx="8" fill="#c98a00" fill-opacity=".4"/><rect x="210" y="20" width="380" height="56" rx="8" fill="#c98a00"/><rect x="594" y="20" width="126" height="56" rx="8" fill="#c98a00" fill-opacity=".4"/><rect x="724" y="20" width="36" height="56" rx="8" fill="#c98a00" fill-opacity=".25"/>
+    <text x="38" y="53" text-anchor="middle" class="st" font-weight="700">3'</text><text x="143" y="53" text-anchor="middle" class="st" font-weight="700">5'</text><text x="400" y="53" text-anchor="middle" fill="#fff" font-weight="700">15' · kể lại lần gần nhất</text><text x="657" y="53" text-anchor="middle" class="st" font-weight="700">5'</text><text x="742" y="53" text-anchor="middle" class="st" font-weight="700">2'</text>
+    <text x="0" y="102" class="sq">Làm quen</text><text x="80" y="102" class="sq">Bối cảnh</text><text x="400" y="102" text-anchor="middle" class="sq">Phần quan trọng nhất</text><text x="594" y="102" class="sq">Công cụ hiện tại</text></g>
+   </svg><figcaption>Một nửa thời gian dành để người được phỏng vấn kể lại chuyện đã xảy ra.</figcaption></figure>
+   <ol><li><b>Làm quen (3 phút):</b> giới thiệu mục đích, xin phép ghi âm, nói rõ không có câu trả lời đúng sai.</li><li><b>Bối cảnh (5 phút):</b> "Anh/chị đang lo thuốc cho những ai? Mỗi người dùng những thuốc gì?"</li><li><b>Kể lại lần gần nhất (15 phút):</b> "Kể em nghe lần gần nhất bố/mẹ quên uống thuốc. Lúc đó anh/chị đang làm gì? Phát hiện ra lúc nào? Xử lý thế nào?"</li><li><b>Công cụ hiện tại (5 phút):</b> "Hiện anh/chị nhớ lịch thuốc của cả nhà bằng cách nào?"</li><li><b>Kết thúc (2 phút):</b> "Còn điều gì em chưa hỏi mà anh/chị thấy quan trọng?"</li></ol>
+   <div class="example"><b>Quy tắc:</b> hỏi về việc đã xảy ra, không hỏi "anh/chị có muốn tính năng X không". Không gợi ý câu trả lời.</div>
+  </div>
+  <div class="lesson" id="m3-3"><h3><small>3.3</small>Tổng hợp dữ liệu</h3>
+   <ul><li><b>Affinity map:</b> chép mỗi câu nói quan trọng lên một sticky note trong FigJam, rồi gom thành nhóm theo chủ đề.</li><li><b>Insight:</b> một sự thật bất ngờ. Ví dụ: người cao tuổi không quên thuốc buổi sáng vì gắn với bữa ăn; họ quên buổi trưa vì không có thói quen cố định.</li><li><b>Persona:</b> tên, tuổi, bối cảnh, mục tiêu, nỗi đau, công cụ đang dùng, một câu nói thật từ phỏng vấn.</li><li><b>Jobs To Be Done:</b> "Khi [tình huống], tôi muốn [động lực], để [kết quả]."</li></ul>
+  </div>
+  <div class="tasks" id="m3-t"><h3>Bài tập module 3</h3>
+   <label><input type="checkbox" data-k="m3-a"><span>Soạn kịch bản và phỏng vấn 5 người đang chăm sóc người thân bệnh mãn tính, cộng 1–2 dược sĩ hoặc điều dưỡng để kiểm tra kiến thức chuyên môn.</span></label>
+   <label><input type="checkbox" data-k="m3-b"><span>Làm affinity map trên FigJam, rút ra 5 insight.</span></label>
+   <label><input type="checkbox" data-k="m3-c"><span>Viết 2 persona: người chăm sóc chính (con cái đang đi làm) và người bệnh lớn tuổi.</span></label>
+  </div>
+  <div class="pager"><a href="#m2">← M2 · Ngành y tế</a><a href="#m4">M4 · Kiến trúc & flow →</a></div>
+ </div>
+</section>
+
+<section class="mod" id="m4" style="--c:var(--c4)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M4 · Kiến trúc thông tin & user flow</h2><p>Kiến trúc thông tin quyết định người dùng có tìm được thứ họ cần hay không. Giao diện đẹp không cứu được một kiến trúc sai.</p><div class="meta"><span>Tuần 8–9</span><span>4 bài học</span><span>Mốc 2</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m4-1">4.1 Sitemap</a><a href="#m4-2">4.2 Card sorting</a><a href="#m4-3">4.3 User flow</a><a href="#m4-4">4.4 Wireframe</a><a href="#m4-t">Bài tập</a></nav>
+  <div class="lesson" id="m4-1"><h3><small>4.1</small>Sitemap app người chăm sóc (mẫu)</h3>
+   <figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="Sitemap 5 mục">
+    <g font-size="14"><rect x="300" y="10" width="160" height="44" rx="10" fill="#0f8b8d"/><text x="380" y="37" text-anchor="middle" fill="#fff" font-weight="700">App capstone 1</text>
+    <path d="M380 54V74M72 74H688M72 74V94M226 74V94M380 74V94M534 74V94M688 74V94" class="sl" stroke-width="1.5"/>
+    <rect x="8" y="94" width="128" height="44" rx="10" fill="#0f8b8d" fill-opacity=".15" stroke="#0f8b8d"/><text x="72" y="121" text-anchor="middle" class="st" font-weight="700">Trang chủ</text>
+    <rect x="162" y="94" width="128" height="44" rx="10" fill="#0f8b8d" fill-opacity=".15" stroke="#0f8b8d"/><text x="226" y="121" text-anchor="middle" class="st" font-weight="700">Thuốc</text>
+    <rect x="316" y="94" width="128" height="44" rx="10" fill="#0f8b8d" fill-opacity=".15" stroke="#0f8b8d"/><text x="380" y="121" text-anchor="middle" class="st" font-weight="700">Lịch khám</text>
+    <rect x="470" y="94" width="128" height="44" rx="10" fill="#0f8b8d" fill-opacity=".15" stroke="#0f8b8d"/><text x="534" y="121" text-anchor="middle" class="st" font-weight="700">Hồ sơ sức khoẻ</text>
+    <rect x="624" y="94" width="128" height="44" rx="10" fill="#0f8b8d" fill-opacity=".15" stroke="#0f8b8d"/><text x="688" y="121" text-anchor="middle" class="st" font-weight="700">Gia đình</text>
+    <text x="72" y="164" text-anchor="middle" class="sq">Thuốc hôm nay</text><text x="72" y="184" text-anchor="middle" class="sq">từng người thân</text><text x="72" y="204" text-anchor="middle" class="sq">Lịch sắp tới</text>
+    <text x="226" y="164" text-anchor="middle" class="sq">Đơn theo người</text><text x="226" y="184" text-anchor="middle" class="sq">Thêm đơn bằng ảnh</text><text x="226" y="204" text-anchor="middle" class="sq">Cảnh báo tương tác</text><text x="226" y="224" text-anchor="middle" class="sq">Lịch sử đã uống</text>
+    <text x="380" y="164" text-anchor="middle" class="sq">Đặt lịch</text><text x="380" y="184" text-anchor="middle" class="sq">Nhắc tái khám</text>
+    <text x="534" y="164" text-anchor="middle" class="sq">Kết quả xét nghiệm</text><text x="534" y="184" text-anchor="middle" class="sq">Lịch sử khám</text><text x="534" y="204" text-anchor="middle" class="sq">Thẻ BHYT</text>
+    <text x="688" y="164" text-anchor="middle" class="sq">Hồ sơ người thân</text><text x="688" y="184" text-anchor="middle" class="sq">Chia sẻ, phân quyền</text><text x="688" y="204" text-anchor="middle" class="sq">Bảo mật</text></g>
+   </svg><figcaption>Tối đa 5 mục điều hướng. Việc hay làm nhất (thuốc hôm nay) nằm ngay trang chủ.</figcaption></figure>
+  </div>
+  <div class="lesson" id="m4-2"><h3><small>4.2</small>Card sorting</h3>
+   <p>Cho 5 người sắp xếp 20–30 thẻ chức năng thành nhóm và tự đặt tên nhóm. Cách họ gọi tên ("kết quả khám" hay "hồ sơ bệnh án") chính là nhãn nên dùng trong menu. Làm miễn phí bằng FigJam hoặc giấy note.</p>
+  </div>
+  <div class="lesson" id="m4-3"><h3><small>4.3</small>User flow</h3>
+   <p>User flow vẽ đường đi qua các màn hình, có cả nhánh rẽ. Quy ước: hình chữ nhật là bước, hình thoi là quyết định. Ví dụ dưới là luồng thêm đơn thuốc bằng ảnh của capstone 1.</p>
+   <figure class="fig"><svg viewBox="0 0 760 290" role="img" aria-label="User flow thêm đơn bằng ảnh">
+    <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97a8"/></marker></defs>
+    <g class="sl" stroke-width="1.5" marker-end="url(#a4)"><path d="M156 60H182"/><path d="M330 60H356"/><path d="M548 60H574"/><path d="M452 100V164"/><path d="M660 84V164"/><path d="M574 190H550"/><path d="M356 190H334"/><path d="M182 190H158"/></g>
+    <g font-size="14"><rect x="10" y="36" width="146" height="48" rx="10" class="sb"/><text x="83" y="65" text-anchor="middle" class="st">Chọn người thân</text>
+    <rect x="184" y="36" width="146" height="48" rx="10" class="sb"/><text x="257" y="65" text-anchor="middle" class="st">Chụp đơn thuốc</text>
+    <polygon points="358,60 452,20 546,60 452,100" fill="#0f8b8d" fill-opacity=".15" stroke="#0f8b8d" stroke-width="2"/><text x="452" y="65" text-anchor="middle" class="st" font-weight="700">Đọc rõ ảnh?</text>
+    <text x="560" y="50" class="sq">có</text><text x="462" y="134" class="sq">không</text>
+    <rect x="576" y="36" width="170" height="48" rx="10" class="sb"/><text x="661" y="65" text-anchor="middle" class="st">Kiểm tra từng dòng</text>
+    <rect x="368" y="166" width="168" height="48" rx="10" class="sb"/><text x="452" y="195" text-anchor="middle" class="st">Nhập tay phần thiếu</text>
+    <rect x="576" y="166" width="170" height="48" rx="10" fill="#e5383b" fill-opacity=".12" stroke="#e5383b" stroke-width="2"/><text x="661" y="195" text-anchor="middle" class="st" font-weight="700">Cảnh báo trùng thuốc</text>
+    <rect x="184" y="166" width="150" height="48" rx="10" class="sb"/><text x="259" y="195" text-anchor="middle" class="st">Lưu, đặt giờ nhắc</text>
+    <rect x="10" y="166" width="146" height="48" rx="10" fill="#0f8b8d"/><text x="83" y="195" text-anchor="middle" fill="#fff" font-weight="700">Báo người nhà</text>
+    <text x="661" y="240" text-anchor="middle" class="sq">nếu có: khuyên hỏi dược sĩ,</text><text x="661" y="258" text-anchor="middle" class="sq">không tự đổi liều</text></g>
+   </svg><figcaption>Có nhánh xử lý khi ảnh mờ và một bước cảnh báo an toàn trước khi lưu.</figcaption></figure>
+   <p>Luôn vẽ thêm trường hợp lỗi: mất mạng, ảnh không đọc được, thuốc không có trong danh mục, người dùng huỷ giữa chừng.</p>
+  </div>
+  <div class="lesson" id="m4-4"><h3><small>4.4</small>Wireframe low-fi</h3>
+   <ul><li>Vẽ tay hoặc khung xám trong Figma, chưa dùng màu và ảnh.</li><li>Mục tiêu: kiểm tra thứ tự thông tin và luồng, chưa phải thẩm mỹ.</li><li>Mỗi màn hình trả lời 3 câu: người dùng đang ở đâu, làm được gì, bước tiếp theo là gì.</li></ul>
+  </div>
+  <div class="tasks" id="m4-t"><h3>Bài tập module 4</h3>
+   <label><input type="checkbox" data-k="m4-a"><span>Card sorting với 5 người, vẽ sitemap cho app capstone 1.</span></label>
+   <label><input type="checkbox" data-k="m4-b"><span><i class="ms">Mốc 2</i>User flow 3 luồng chính (thêm đơn bằng ảnh, xử lý cảnh báo tương tác thuốc, nhắc và xác nhận uống thuốc cho người thân) và wireframe 10–12 màn hình.</span></label>
+  </div>
+  <div class="pager"><a href="#m3">← M3 · Nghiên cứu</a><a href="#m5">M5 · UI & design system →</a></div>
+ </div>
+</section>
+
+<section class="mod" id="m5" style="--c:var(--c5)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M5 · UI & design system cho y tế</h2><p>UI y tế ưu tiên rõ ràng và an toàn hơn đẹp: người dùng thường lớn tuổi, đang ốm hoặc vội, và một lần bấm nhầm có thể ảnh hưởng sức khoẻ.</p><div class="meta"><span>Tuần 10–12</span><span>4 bài học</span><span>3 bài tập</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m5-1">5.1 Nguyên tắc UI y tế</a><a href="#m5-2">5.2 Màu có ngữ nghĩa</a><a href="#m5-3">5.3 Accessibility</a><a href="#m5-4">5.4 Design system</a><a href="#m5-t">Bài tập</a></nav>
+  <div class="lesson" id="m5-1"><h3><small>5.1</small>Năm nguyên tắc UI y tế</h3>
+   <figure class="fig"><svg viewBox="0 0 760 470" role="img" aria-label="Màn hình nhắc thuốc có chú thích">
+    <g font-size="14"><rect x="40" y="10" width="240" height="450" rx="30" class="sb" stroke-width="2"/>
+    <text x="60" y="52" class="st" font-size="17" font-weight="700">Hôm nay, 8 tháng 12</text>
+    <rect x="58" y="68" width="68" height="28" rx="14" fill="#c2367a"/><text x="92" y="87" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Mẹ</text><rect x="132" y="68" width="68" height="28" rx="14" class="sb"/><text x="166" y="87" text-anchor="middle" class="st" font-size="13">Bố</text>
+    <rect x="56" y="110" width="208" height="176" rx="14" fill="#c2367a" fill-opacity=".08" stroke="#c2367a" stroke-width="2"/>
+    <text x="72" y="138" class="sq" font-size="13">Buổi trưa · 12:00</text><rect x="180" y="122" width="74" height="24" rx="12" fill="#f2a900" fill-opacity=".3" stroke="#c98a00"/><text x="217" y="139" text-anchor="middle" class="st" font-size="12" font-weight="700">Chưa uống</text>
+    <text x="72" y="176" class="st" font-size="19" font-weight="700">Metformin 500 mg</text><text x="72" y="200" class="sq">1 viên · sau bữa ăn</text>
+    <rect x="72" y="220" width="176" height="50" rx="12" fill="#c2367a"/><text x="160" y="251" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Đã uống</text>
+    <rect x="56" y="300" width="208" height="92" rx="14" class="sb"/><text x="72" y="326" class="sq" font-size="13">Buổi tối · 19:00</text><text x="72" y="354" class="st" font-size="16" font-weight="700">Amlodipine 5 mg</text><text x="72" y="376" class="sq">1 viên</text>
+    <line x1="40" y1="414" x2="280" y2="414" class="sl"/><text x="76" y="442" text-anchor="middle" class="st" font-size="12" font-weight="700">Trang chủ</text><text x="134" y="442" text-anchor="middle" class="sq" font-size="12">Thuốc</text><text x="186" y="442" text-anchor="middle" class="sq" font-size="12">Lịch</text><text x="244" y="442" text-anchor="middle" class="sq" font-size="12">Gia đình</text>
+    <g class="sl" stroke-dasharray="3 3"><path d="M238 48H300L324 48"/><path d="M256 134H300L324 132"/><path d="M264 180H300L324 214"/><path d="M250 246H300L324 296"/><path d="M280 438H300L324 438"/></g>
+    <circle cx="336" cy="44" r="11" fill="#c2367a"/><text x="336" y="49" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1</text><text x="356" y="49" class="st" font-weight="700">Chữ lớn (≥ 16 px), tương phản ≥ 4.5:1</text><text x="356" y="69" class="sq">người lớn tuổi, đang mệt vẫn đọc được</text>
+    <circle cx="336" cy="128" r="11" fill="#c2367a"/><text x="336" y="133" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2</text><text x="356" y="133" class="st" font-weight="700">Trạng thái = màu + chữ, không chỉ dùng màu</text><text x="356" y="153" class="sq">người mù màu vẫn hiểu</text>
+    <circle cx="336" cy="210" r="11" fill="#c2367a"/><text x="336" y="215" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3</text><text x="356" y="215" class="st" font-weight="700">Liều và đơn vị luôn đi liền nhau</text><text x="356" y="235" class="sq">500 mg, 1 viên; không viết tắt dễ nhầm</text>
+    <circle cx="336" cy="292" r="11" fill="#c2367a"/><text x="336" y="297" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4</text><text x="356" y="297" class="st" font-weight="700">Một hành động chính, vùng chạm ≥ 48 px</text><text x="356" y="317" class="sq">bấm trúng cả khi tay run</text>
+    <circle cx="336" cy="434" r="11" fill="#c2367a"/><text x="336" y="439" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">5</text><text x="356" y="439" class="st" font-weight="700">Tối đa 5 mục điều hướng</text><text x="356" y="459" class="sq">việc hay làm nhất nằm ngay trang chủ</text></g>
+   </svg><figcaption>Màn hình nhắc thuốc mẫu của capstone 1, có chuyển nhanh giữa hồ sơ người thân.</figcaption></figure>
+   <ul><li><b>Xác nhận trước hành động khó hoàn tác:</b> huỷ lịch, xoá đơn thuốc. Nút xác nhận ghi rõ việc sẽ xảy ra ("Xoá đơn của Mẹ ngày 12/12"), không chỉ ghi "OK".</li><li><b>Cho phép hoàn tác:</b> bấm nhầm "Đã uống" phải sửa được trong vài giây.</li><li><b>Cảnh báo có 3 mức:</b> nhẹ (ghi chú), trung bình (cần xác nhận đã đọc), nghiêm trọng (chặn lưu, khuyên gọi dược sĩ).</li></ul>
+  </div>
+  <div class="lesson" id="m5-2"><h3><small>5.2</small>Màu sắc có ngữ nghĩa</h3>
+   <div class="tbl"><table><thead><tr><th>Màu</th><th>Dùng cho</th><th>Không dùng cho</th></tr></thead><tbody>
+   <tr><td><b style="color:#2f6fdb">■</b> Xanh dương</td><td>Thương hiệu, nút chính, đường dẫn</td><td>Thông báo lỗi</td></tr>
+   <tr><td><b style="color:#1f9d55">■</b> Xanh lá</td><td>Hoàn thành, chỉ số bình thường</td><td>Trang trí</td></tr>
+   <tr><td><b style="color:#e8a200">■</b> Vàng, cam</td><td>Cảnh báo, sắp hết hạn, chưa làm</td><td>Nền diện tích lớn</td></tr>
+   <tr><td><b style="color:#e5383b">■</b> Đỏ</td><td>Lỗi, chỉ số bất thường, dị ứng thuốc</td><td>Nút chính, khuyến mãi</td></tr>
+   <tr><td><b style="color:#8a97a8">■</b> Xám</td><td>Thông tin phụ, trạng thái tắt</td><td>Chữ chính trên nền trắng</td></tr></tbody></table></div>
+  </div>
+  <div class="lesson" id="m5-3"><h3><small>5.3</small>Accessibility (WCAG)</h3>
+   <ul><li>Tương phản chữ thường tối thiểu 4.5:1, chữ lớn 3:1. Kiểm tra bằng plugin Stark hoặc Contrast trong Figma.</li><li>Vùng chạm tối thiểu 44×44 pt (iOS) hoặc 48×48 dp (Android).</li><li>Bố cục không vỡ khi người dùng phóng chữ lên 200%.</li><li>Biểu tượng luôn có nhãn chữ đi kèm.</li></ul>
+  </div>
+  <div class="lesson" id="m5-4"><h3><small>5.4</small>Design system nhỏ</h3>
+   <ol><li><b>Tokens:</b> màu (primary, success, warning, danger, neutral 50–900), cỡ chữ 12/14/16/20/24/32, khoảng cách bội số 4 hoặc 8, bo góc. Làm bằng Variables trong Figma.</li><li><b>Components:</b> Button (4 trạng thái), Input, Card thuốc, Card lịch khám, Status chip, Bottom navigation, Dialog xác nhận, Cảnh báo 3 mức.</li><li><b>Variants và Auto Layout:</b> đủ trạng thái mặc định, nhấn, vô hiệu, lỗi.</li><li><b>Hướng dẫn dùng:</b> mỗi component có 1–2 dòng "khi nào dùng, khi nào không".</li></ol>
+  </div>
+  <div class="tasks" id="m5-t"><h3>Bài tập module 5</h3>
+   <label><input type="checkbox" data-k="m5-a"><span>Dựng design system theo bài 5.4 trong một file Figma riêng.</span></label>
+   <label><input type="checkbox" data-k="m5-b"><span>UI hi-fi toàn bộ màn hình của 3 luồng chính capstone 1, gồm cảnh báo tương tác thuốc ở 3 mức.</span></label>
+   <label><input type="checkbox" data-k="m5-c"><span>Kiểm tra tương phản toàn bộ màn hình, sửa mọi chỗ dưới 4.5:1.</span></label>
+  </div>
+  <div class="pager"><a href="#m4">← M4 · Kiến trúc & flow</a><a href="#m6">M6 · Prototype & test →</a></div>
+ </div>
+</section>
+
+<section class="mod" id="m6" style="--c:var(--c6)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M6 · Prototype & kiểm thử</h2><p>Một prototype bấm được, đem cho 5 người thật dùng thử, cho biết nhiều hơn mọi buổi tự ngắm trong Figma.</p><div class="meta"><span>Tuần 13–14</span><span>3 bài học</span><span>Mốc 3</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m6-1">6.1 Prototype Figma</a><a href="#m6-2">6.2 Usability test</a><a href="#m6-3">6.3 Bảng kết quả</a><a href="#m6-t">Bài tập</a></nav>
+  <div class="lesson" id="m6-1"><h3><small>6.1</small>Prototype trong Figma</h3>
+   <ul><li>Nối màn hình theo user flow ở M4, đủ cả nhánh lỗi chính.</li><li>Dùng Smart Animate cho chuyển cảnh và trạng thái nút. Kinh nghiệm After Effects giúp phần này nhanh hơn.</li><li>Dùng dữ liệu giống thật (tên thuốc, liều, giờ). "Lorem ipsum" làm người test bị rối.</li><li>Chạy thử trên điện thoại thật bằng Figma Mirror để kiểm tra cỡ chữ và vùng chạm.</li></ul>
+  </div>
+  <div class="lesson" id="m6-2"><h3><small>6.2</small>Usability test 6 bước</h3>
+   <figure class="fig"><svg viewBox="0 0 760 150" role="img" aria-label="6 bước usability test">
+    <g font-size="14"><path d="M60 50H700" stroke="#6b4fbb" stroke-width="3"/>
+    <circle cx="60" cy="50" r="22" fill="#6b4fbb"/><circle cx="188" cy="50" r="22" fill="#6b4fbb"/><circle cx="316" cy="50" r="22" fill="#6b4fbb"/><circle cx="444" cy="50" r="22" fill="#6b4fbb"/><circle cx="572" cy="50" r="22" fill="#6b4fbb"/><circle cx="700" cy="50" r="22" fill="#e5383b"/>
+    <g fill="#fff" font-weight="700" text-anchor="middle" font-size="16"><text x="60" y="56">1</text><text x="188" y="56">2</text><text x="316" y="56">3</text><text x="444" y="56">4</text><text x="572" y="56">5</text><text x="700" y="56">6</text></g>
+    <g text-anchor="middle"><text x="60" y="98" class="st" font-weight="700">Viết nhiệm vụ</text><text x="60" y="118" class="sq">dạng tình huống</text><text x="188" y="98" class="st" font-weight="700">Tuyển 5 người</text><text x="188" y="118" class="sq">đúng persona</text><text x="316" y="98" class="st" font-weight="700">Nghĩ thành lời</text><text x="316" y="118" class="sq">không giúp đỡ</text><text x="444" y="98" class="st" font-weight="700">Ghi chép</text><text x="444" y="118" class="sq">thời gian, do dự</text><text x="572" y="98" class="st" font-weight="700">Xếp mức lỗi</text><text x="572" y="118" class="sq">nặng, vừa, nhẹ</text><text x="700" y="98" class="st" font-weight="700">Sửa, test lại</text><text x="700" y="118" class="sq">2–3 người</text></g></g>
+   </svg></figure>
+   <div class="example"><b>Nhiệm vụ mẫu:</b> "Bác sĩ vừa kê thêm đơn mới cho mẹ bạn. Hãy thêm đơn này vào app." Không nói tên nút cần bấm.</div>
+   <p><b>Mức độ lỗi:</b> nghiêm trọng (không hoàn thành, hoặc có thể gây sai thuốc), trung bình (chậm, bối rối), nhẹ (thẩm mỹ). Sửa lỗi nghiêm trọng trước.</p>
+  </div>
+  <div class="lesson" id="m6-3"><h3><small>6.3</small>Bảng ghi kết quả test (mẫu)</h3>
+   <div class="tbl"><table><thead><tr><th>Nhiệm vụ</th><th>N1</th><th>N2</th><th>N3</th><th>N4</th><th>N5</th><th>Vấn đề chính</th></tr></thead><tbody>
+   <tr><td>Thêm đơn mới cho mẹ bằng ảnh chụp</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+   <tr><td>Xử lý cảnh báo trùng thuốc giữa hai đơn</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+   <tr><td>Kiểm tra hôm nay bố đã uống đủ thuốc chưa</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+   <p>Ghi Đạt / Chậm / Không đạt vào từng ô, kèm thời gian hoàn thành.</p>
+  </div>
+  <div class="tasks" id="m6-t"><h3>Bài tập module 6</h3>
+   <label><input type="checkbox" data-k="m6-a"><span>Prototype đầy đủ 3 luồng chính của capstone 1.</span></label>
+   <label><input type="checkbox" data-k="m6-b"><span><i class="ms">Mốc 3</i>Test với 5 người, đo tỷ lệ hoàn thành và thời gian mỗi nhiệm vụ, sửa và ghi lại thay đổi trước – sau.</span></label>
+  </div>
+  <div class="pager"><a href="#m5">← M5 · UI & design system</a><a href="#m7">M7 · Capstone 2 →</a></div>
+ </div>
+</section>
+
+<section class="mod" id="m7" style="--c:var(--c7)">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>M7 · Capstone 2 & portfolio</h2><p>Cả hai capstone đều có nhiều vai trò, dữ liệu nhạy cảm và rủi ro sai thuốc thật. Đó là điều giúp portfolio khác các bài "app nhắc thuốc" phổ biến.</p><div class="meta"><span>Tuần 15–20</span><span>4 bài học</span><span>Mốc 4</span></div></div></div>
+ <div class="wrap">
+  <nav class="toc"><a href="#m7-1">7.1 Đề bài capstone 1</a><a href="#m7-2">7.2 Đề bài capstone 2</a><a href="#m7-3">7.3 Case study</a><a href="#m7-4">7.4 Portfolio</a><a href="#m7-t">Bài tập</a></nav>
+  <div class="lesson" id="m7-1"><h3><small>7.1</small>Capstone 1: app cho người chăm sóc (tuần 2–14)</h3>
+   <ul><li><b>Người dùng:</b> người đi làm, đang lo thuốc cho 2–3 người thân bệnh mãn tính (tiểu đường, huyết áp, tim mạch), mỗi người có đơn từ nhiều bác sĩ.</li><li><b>Vấn đề:</b> đơn thuốc rời rạc, dễ trùng thuốc giữa các đơn, không biết người thân ở nhà đã uống chưa.</li><li><b>Tính năng bắt buộc:</b> hồ sơ nhiều người; thêm đơn bằng ảnh (chụp, app đọc, người dùng kiểm tra từng dòng); cảnh báo trùng hoặc tương tác 3 mức; nhắc và xác nhận uống thuốc, xem từ xa; chia sẻ với anh chị em có phân quyền.</li><li><b>Ràng buộc:</b> app không thay bác sĩ. Mọi cảnh báo khuyên hỏi dược sĩ hoặc bác sĩ, không gợi ý tự đổi liều.</li><li><b>Chỉ số đo:</b> tỷ lệ hoàn thành "thêm đơn mới", thời gian thêm một đơn, số lỗi nhập sai khi test.</li></ul>
+  </div>
+  <div class="lesson" id="m7-2"><h3><small>7.2</small>Capstone 2: cấp phát thuốc nội trú (tuần 15–18)</h3>
+   <p>Y lệnh truyền bằng giấy hoặc lời nói dễ gây nhầm thuốc giữa các giường và khó truy vết ai đã làm gì. Mỗi liều thuốc đi qua 3 người; điều dưỡng là chốt chặn cuối cùng.</p>
+   <figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Quy trình cấp phát thuốc 3 vai trò">
+    <defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97a8"/></marker></defs>
+    <g font-size="14"><rect x="0" y="6" width="760" height="84" rx="12" fill="#3b4cca" fill-opacity=".1"/><rect x="0" y="104" width="760" height="84" rx="12" fill="#1f7a3a" fill-opacity=".1"/><rect x="0" y="202" width="760" height="84" rx="12" fill="#c2367a" fill-opacity=".1"/>
+    <text x="16" y="54" class="st" font-weight="700">Bác sĩ</text><text x="16" y="152" class="st" font-weight="700">Dược sĩ</text><text x="16" y="250" class="st" font-weight="700">Điều dưỡng</text>
+    <g class="sl" stroke-width="1.5" marker-end="url(#a7)"><path d="M286 48H391V122"/><path d="M466 146H494"/><path d="M571 170V220"/><path d="M496 244H458"/><path d="M327 244H288"/></g>
+    <path d="M391 210V174" stroke="#e5383b" stroke-width="2" stroke-dasharray="5 4"/><path d="M385 180l6-10 6 10z" fill="#e5383b"/><text x="402" y="198" class="st" font-size="13" font-weight="700">không khớp: báo lại</text>
+    <rect x="136" y="24" width="150" height="48" rx="10" class="sb"/><text x="211" y="53" text-anchor="middle" class="st">Ra y lệnh thuốc</text>
+    <rect x="316" y="122" width="150" height="48" rx="10" class="sb"/><text x="391" y="151" text-anchor="middle" class="st">Duyệt y lệnh</text>
+    <rect x="496" y="122" width="150" height="48" rx="10" class="sb"/><text x="571" y="151" text-anchor="middle" class="st">Soạn, cấp phát</text>
+    <rect x="496" y="220" width="150" height="48" rx="10" class="sb"/><text x="571" y="249" text-anchor="middle" class="st">Quét mã tại giường</text>
+    <polygon points="327,244 391,210 455,244 391,278" fill="#e5383b" fill-opacity=".14" stroke="#e5383b" stroke-width="2"/><text x="391" y="249" text-anchor="middle" class="st" font-weight="700">Khớp 5 đúng?</text><text x="307" y="236" text-anchor="middle" class="sq" font-size="13">khớp</text>
+    <rect x="136" y="220" width="150" height="48" rx="10" fill="#1f7a3a"/><text x="211" y="249" text-anchor="middle" fill="#fff" font-weight="700">Cho dùng, ghi nhận</text></g>
+   </svg><figcaption>Ba làn cho ba vai trò. Bước kiểm tra "5 đúng" chặn sai sót trước khi thuốc đến bệnh nhân.</figcaption></figure>
+   <ul><li><b>Phạm vi:</b> làm sâu dược sĩ trên desktop (hàng đợi y lệnh, cảnh báo, phiếu cấp phát) và điều dưỡng trên máy tính bảng (danh sách giường theo giờ dùng thuốc, quét mã, xác nhận, báo sai lệch). Vai trò bác sĩ chỉ 1–2 màn hình.</li><li><b>Nguyên tắc riêng:</b> điều dưỡng vừa đi vừa thao tác, thường một tay, phòng bệnh có thể thiếu sáng về đêm. Màn hình dược sĩ dày dữ liệu: con số quan trọng nhất trên cùng bên trái, cột số căn phải, lọc nhanh theo trạng thái.</li><li><b>Nghiên cứu:</b> phỏng vấn 2–3 điều dưỡng hoặc dược sĩ bệnh viện (người quen, nhóm nghề nghiệp trên mạng xã hội).</li><li><b>Chỉ số đo:</b> thời gian xác nhận một liều tại giường, số lần bỏ qua bước kiểm tra khi test.</li></ul>
+  </div>
+  <div class="lesson" id="m7-3"><h3><small>7.3</small>Cấu trúc một case study</h3>
+   <ol><li><b>Tóm tắt (1 màn hình):</b> sản phẩm, vai trò của Duy, thời gian, công cụ, ảnh kết quả cuối.</li><li><b>Vấn đề:</b> bối cảnh và problem statement.</li><li><b>Nghiên cứu:</b> phương pháp, 3 insight quan trọng nhất, persona.</li><li><b>Quyết định thiết kế:</b> 3–4 quyết định, mỗi cái có lý do và phương án đã loại.</li><li><b>Kiểm thử:</b> lỗi tìm thấy, ảnh và số liệu trước – sau.</li><li><b>Kết quả và bài học:</b> điều đã đạt, điều sẽ làm khác nếu làm lại.</li></ol>
+   <div class="example">Nhà tuyển dụng đọc kỹ nhất phần 2, 4 và 5. File Design log ghi hằng tuần là nguồn chính cho các phần này.</div>
+  </div>
+  <div class="lesson" id="m7-4"><h3><small>7.4</small>Portfolio và ứng tuyển</h3>
+   <ul><li>Đăng 2 case study lên web cá nhân, Behance và LinkedIn; thêm design system như một dự án phụ.</li><li>Có thể đưa 1–2 dự án đồ hoạ mạnh nhất vào mục riêng, nhưng không để lấn át case study sản phẩm.</li><li>Nơi ứng tuyển phù hợp: công ty phần mềm bệnh viện (HIS), bệnh viện tư có app riêng, chuỗi nhà thuốc, startup y tế số.</li><li>Trước khi nộp, nhờ 1–2 mentor trên ADPList xem portfolio.</li></ul>
+  </div>
+  <div class="tasks" id="m7-t"><h3>Bài tập module 7</h3>
+   <label><input type="checkbox" data-k="m7-a"><span>Hoàn thành capstone 2: nghiên cứu, flow 3 vai trò, UI desktop + tablet, prototype, test với 3 người (tái sử dụng design system).</span></label>
+   <label><input type="checkbox" data-k="m7-b"><span>Viết 2 case study theo cấu trúc bài 7.3.</span></label>
+   <label><input type="checkbox" data-k="m7-c"><span>Được 1–2 mentor góp ý portfolio.</span></label>
+   <label><input type="checkbox" data-k="m7-d"><span><i class="ms">Mốc 4</i>Portfolio online và gửi 10 hồ sơ ứng tuyển hoặc thực tập.</span></label>
+  </div>
+  <div class="pager"><a href="#m6">← M6 · Prototype & test</a><a href="#tai-lieu">Tài liệu →</a></div>
+ </div>
+</section>
+
+<section class="mod lib" id="tai-lieu" style="--c:#45556c">
+ <div class="mhead"><div class="wrap"><a class="crumb" href="#">← Tất cả module</a><h2>Tài liệu & công cụ</h2><p>Dùng theo thứ tự trong bảng; không cần học hết rồi mới bắt đầu làm bài tập.</p></div></div>
+ <div class="wrap">
+  <div class="tbl" style="margin-top:24px"><table><thead><tr><th>Tài liệu</th><th>Loại</th><th>Module</th><th>Ghi chú</th></tr></thead><tbody>
+  <tr><td><a href="https://www.coursera.org/professional-certificates/google-ux-design">Google UX Design Certificate</a></td><td>Khoá học</td><td>1, 3, 4, 6</td><td>Khung quy trình; có thể xin hỗ trợ học phí</td></tr>
+  <tr><td><a href="https://service-manual.nhs.uk/design-system">NHS Design System</a></td><td>Design system y tế</td><td>5</td><td>Mẫu tốt nhất để học UI y tế</td></tr>
+  <tr><td><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">10 Usability Heuristics</a></td><td>Bài viết</td><td>1, 6</td><td>Checklist đánh giá màn hình</td></tr>
+  <tr><td><a href="https://lawsofux.com">Laws of UX</a></td><td>Website</td><td>4, 5</td><td>Quy luật tâm lý trong thiết kế</td></tr>
+  <tr><td><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></td><td>Tiêu chuẩn</td><td>5</td><td>Đọc mức A và AA</td></tr>
+  <tr><td><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple HIG</a></td><td>Hướng dẫn</td><td>5</td><td>Quy chuẩn iOS</td></tr>
+  <tr><td><a href="https://m3.material.io">Material Design 3</a></td><td>Hướng dẫn</td><td>5</td><td>Quy chuẩn Android</td></tr>
+  <tr><td><a href="https://help.figma.com">Figma Help Center</a></td><td>Công cụ</td><td>5, 6</td><td>Auto Layout, Variables, Prototype</td></tr>
+  <tr><td><a href="https://mobbin.com">Mobbin</a></td><td>Thư viện màn hình</td><td>4, 5</td><td>Xem app thật giải bài toán tương tự</td></tr>
+  <tr><td><a href="https://adplist.org">ADPList</a></td><td>Mentor miễn phí</td><td>Mọi module</td><td>Góp ý 1:1</td></tr>
+  <tr><td><a href="https://thuvienphapluat.vn">Thư viện Pháp luật</a></td><td>Văn bản pháp luật</td><td>2</td><td>Quy định dữ liệu cá nhân, bệnh án điện tử</td></tr>
+  <tr><td><i>Don't Make Me Think</i> (Steve Krug)</td><td>Sách</td><td>1, 6</td><td>Ngắn, nên đọc đầu tiên</td></tr>
+  <tr><td><i>The Design of Everyday Things</i> (Don Norman)</td><td>Sách</td><td>1</td><td>Nền tảng tư duy thiết kế</td></tr>
+  <tr><td><i>Refactoring UI</i> (Wathan &amp; Schoger)</td><td>Sách</td><td>5</td><td>Mẹo UI cho người có nền đồ hoạ</td></tr></tbody></table></div>
+  <p><b>Công cụ:</b> Figma, FigJam, plugin Stark hoặc Contrast, Google Forms, Notion hoặc Google Docs cho Design log.</p>
+  <div class="pager"><a href="#m7">← M7 · Capstone 2</a><a href="#">Tất cả module →</a></div>
+ </div>
+</section>
+
+<script>
+{
+const root=document.documentElement;root.classList.add('js');
+const KEY='pdyt-v1';let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+const boxes=[...document.querySelectorAll('input[data-k]')];
+const home=document.getElementById('home');const hero=document.querySelector('.hero');
+const mods=[...document.querySelectorAll('.mod')];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function prog(){let all=0,done=0;
+ for(let i=1;i<=7;i++){const b=boxes.filter(x=>x.dataset.k.startsWith('m'+i+'-'));const d=b.filter(x=>x.checked).length;all+=b.length;done+=d;
+  const bar=document.querySelector('[data-bar="m'+i+'"]');if(bar)bar.style.width=(b.length?d/b.length*100:0)+'%';
+  const p=document.querySelector('[data-prog="m'+i+'"]');if(p)p.textContent=d+'/'+b.length+' bài tập';}
+ document.getElementById('pct').textContent=(all?Math.round(done/all*100):0)+'%';}
+boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;save();prog();});});
+function route(){const h=location.hash.slice(1);let id=h,anchor=null;
+ const m=/^(m\d)-/.exec(h);if(m){id=m[1];anchor=h;}
+ const target=document.getElementById(id);const isMod=target&&target.classList.contains('mod');
+ mods.forEach(s=>s.classList.toggle('on',isMod&&s===target));
+ home.classList.toggle('off',!!isMod);hero.classList.toggle('off',!!isMod);
+ if(isMod){if(anchor){const a=document.getElementById(anchor);if(a){a.scrollIntoView();return;}}window.scrollTo(0,0);}
+ else if(!h)window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);prog();route();
+}
+</script>
+</body>
+</html>
