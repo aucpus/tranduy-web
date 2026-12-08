@@ -38,6 +38,7 @@ collections:
             fields:
               - { name: label, label: "Chữ", widget: string }
               - { name: url, label: "Link", widget: string }
+              - { name: new_tab, label: "Mở trong tab mới", widget: boolean, default: false, required: false }
           - name: nav_right
             label: "Nút ở menu phải (trước Information)"
             widget: list
@@ -45,6 +46,7 @@ collections:
             fields:
               - { name: label, label: "Chữ", widget: string }
               - { name: url, label: "Link", widget: string }
+              - { name: new_tab, label: "Mở trong tab mới", widget: boolean, default: false, required: false }
           - name: info_columns
             label: "Trang Information – các cột"
             widget: list

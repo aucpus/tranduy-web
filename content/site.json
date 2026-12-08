@@ -18,7 +18,8 @@
     },
     {
       "label": "Product Design Course",
-      "url": "/product-design/"
+      "url": "/product-design/",
+      "new_tab": true
     }
   ],
   "nav_right": [

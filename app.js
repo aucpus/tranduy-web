@@ -11,9 +11,9 @@
     return n;
   };
   const isExternal = u => /^https?:\/\//.test(u || '');
-  const link = (label, url, cls) => {
+  const link = (label, url, cls, newTab) => {
     const a = el('a', { class: cls, href: url || null }, label);
-    if (isExternal(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    if (newTab || isExternal(url)) { a.target = '_blank'; a.rel = 'noopener'; }
     return a;
   };
 
@@ -36,9 +36,9 @@
   $('#bio').addEventListener('click', e => { if (e.target.tagName !== 'A') go('home'); });
 
   const navLeft = $('#navLeft'), navRight = $('#navRight');
-  (site.nav_left || []).forEach(l => navLeft.append(link(l.label, l.url, 'topnav__btn')));
+  (site.nav_left || []).forEach(l => navLeft.append(link(l.label, l.url, 'topnav__btn', l.new_tab)));
   const infoBtn = navRight.querySelector('[data-view=info]');
-  (site.nav_right || []).forEach(l => navRight.insertBefore(link(l.label, l.url, 'topnav__btn'), infoBtn));
+  (site.nav_right || []).forEach(l => navRight.insertBefore(link(l.label, l.url, 'topnav__btn', l.new_tab), infoBtn));
   if (site.portfolio_label) $('[data-view=portfolio]').textContent = site.portfolio_label;
   if (site.info_label) infoBtn.textContent = site.info_label;
 

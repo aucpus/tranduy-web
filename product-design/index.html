@@ -6,7 +6,7 @@
 <title>Product Design Y tế</title>
 <meta name="claude:search" content="Khoá tự học Product Design 20 tuần cho ứng dụng và web ngành dược, bệnh viện, chia thành 7 module. Mỗi module mở riêng khi bấm vào, có bài giảng, sơ đồ minh hoạ màu sắc, bài tập có ô đánh dấu tiến độ. Giống một bộ giáo trình có thẻ phân màu hoặc một trang khoá học online.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Inter:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, calm and clear like a well-made course binder
    IDEA a ring binder of a hospital training course: each module is a coloured divider tab
@@ -29,9 +29,14 @@ button{font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<style>
+.homebtn{position:fixed;top:1vh;left:1vh;z-index:50;display:inline-block;padding:7px 16px;background:#000;color:#fff;font:500 10pt/1.2 Inter,Helvetica,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.homebtn:hover{background:#333}
+</style>
+<a class="homebtn" href="/">Tran Duy.</a>
 
 <style>
-.hero{background:linear-gradient(160deg,var(--hero),var(--hero2));color:#fff;padding:clamp(28px,4vw,56px) 0 clamp(24px,3vw,40px)}
+.hero{background:linear-gradient(160deg,var(--hero),var(--hero2));color:#fff;padding:calc(clamp(28px,4vw,56px) + 36px) 0 clamp(24px,3vw,40px)}
 .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:600;color:#cfe0ff}
 .brand svg{flex:none}
@@ -147,7 +152,7 @@ button{font:inherit;cursor:pointer}
 
 <style>
 .mod{padding:0 0 clamp(32px,4vw,56px)}
-.mhead{background:var(--c);color:#fff;padding:clamp(22px,3vw,36px) 0}
+.mhead{background:var(--c);color:#fff;padding:calc(clamp(22px,3vw,36px) + 36px) 0 clamp(22px,3vw,36px)}
 .crumb{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.18);margin-bottom:16px}
 .mhead h2{font-size:clamp(30px,4vw,46px);font-weight:800}
 .mhead p{margin:10px 0 0;max-width:68ch;color:rgba(255,255,255,.92);font-size:17px}
