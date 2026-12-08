@@ -178,6 +178,15 @@
   renderList();
   addEventListener('resize', () => { if (colCount() !== lastCols) layout(); });
 
+  /* Tạm ẩn dự án, hiện thông báo "chưa sẵn sàng" (bật/tắt trong /admin) */
+  if (site.portfolio_coming_soon) {
+    const pv = $('#portfolioView');
+    [$('.controls', pv), grid, list].forEach(n => n && (n.style.display = 'none'));
+    pv.append(el('div', { class: 'soon' },
+      site.coming_soon_image ? el('img', { src: site.coming_soon_image, alt: 'Logo Tran Duy' }) : null,
+      el('p', {}, site.coming_soon_text || 'Chưa sẵn sàng, Duy sẽ cập nhật sau.')));
+  }
+
   /* ---------- ROUTING + HIỆU ỨNG LẬT ---------- */
   const container = $('#container');
   const backs = { portfolio: $('#portfolioView'), info: $('#infoView') };

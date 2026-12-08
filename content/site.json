@@ -6,6 +6,9 @@
   "photo": "/images/uploads/Ảnh 3x4.jpg",
   "icon": "/images/uploads/smiley.svg",
   "portfolio_label": "Design Portfolio",
+  "portfolio_coming_soon": true,
+  "coming_soon_text": "Chưa sẵn sàng, Duy sẽ cập nhật sau.",
+  "coming_soon_image": "/images/uploads/logo-duy.png",
   "info_label": "Information",
   "filter_all_label": "All",
   "nav_left": [

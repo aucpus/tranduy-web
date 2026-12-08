@@ -26,6 +26,9 @@ collections:
           - { name: photo, label: "Ô vuông 1 (ảnh chân dung – nên dùng ảnh vuông ~300×300px)", widget: image, required: false }
           - { name: icon, label: "Ô vuông 2 (icon)", widget: image, required: false }
           - { name: portfolio_label, label: "Tên nút Portfolio", widget: string }
+          - { name: portfolio_coming_soon, label: "Portfolio: tạm ẩn dự án, hiện thông báo 'chưa sẵn sàng'", widget: boolean, default: false, required: false }
+          - { name: coming_soon_text, label: "Portfolio: nội dung thông báo", widget: string, required: false }
+          - { name: coming_soon_image, label: "Portfolio: ảnh/logo kèm thông báo", widget: image, required: false }
           - { name: info_label, label: "Tên nút Information", widget: string }
           - { name: filter_all_label, label: "Chữ nút lọc 'Tất cả'", widget: string, default: "All" }
           - name: nav_left
