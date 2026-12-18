@@ -1,0 +1,15 @@
+---
+const { images = [], title = '', eager = false } = Astro.props;
+---
+<div class="carousel" data-carousel>
+  <div class="carousel-track">
+    {images.map((src: string, i: number) => <img src={src} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" />)}
+  </div>
+  {images.length > 1 && (
+    <div class="carousel-ui">
+      <button type="button" data-prev aria-label="Ảnh trước">◀</button>
+      <span class="carousel-counter">1 / {images.length}</span>
+      <button type="button" data-next aria-label="Ảnh sau">▶</button>
+    </div>
+  )}
+</div>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { isExternal, getProducts } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getProducts()).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const imgs = p.data.gallery.map((g: any) => g.image);
+---
+<Base title={p.data.title} description={p.data.summary} image={p.data.cover} active="products" type="article">
+  <main class="page">
+    <header class="page-head">
+      <h1>{p.data.title}</h1>
+      {p.data.tags.length > 0 && <p class="muted">{p.data.tags.join(', ')}</p>}
+      {p.data.summary && <p class="lead">{p.data.summary}</p>}
+      {p.data.link && <p><a class="btn" href={p.data.link} {...(isExternal(p.data.link) ? { target: '_blank', rel: 'noopener' } : {})}>{p.data.link_label || 'Xem chi tiết'} →</a></p>}
+    </header>
+    {p.data.cover && <img class="cover" src={p.data.cover} alt={p.data.title} />}
+    <div class="prose"><Content /></div>
+    <div class="gallery">{imgs.map((src: string) => <img src={src} alt={p.data.title} loading="lazy" />)}</div>
+    <nav class="pager"><a href="/products/">← Tất cả sản phẩm</a></nav>
+  </main>
+</Base>

@@ -1,0 +1,53 @@
+---
+import Nav from '../components/Nav.astro';
+import '../styles/style.css';
+import { site } from '../lib/site';
+interface Props {
+  title?: string; description?: string | null; image?: string | null;
+  noindex?: boolean; active?: string; home?: boolean; type?: string;
+}
+const { title, description, image, noindex = false, active, home = false, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} – ${site.name?.replace(/\.$/, '') || 'Tran Duy'}` : site.seo_title || site.name;
+const desc = description || site.seo_description || site.bio || '';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image || site.og_image || '/images/og-default.png', Astro.site);
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  <meta name="robots" content={noindex ? 'noindex, noimageindex' : 'noimageindex'}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content="Tran Duy">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog – Tran Duy" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+  <slot name="head" />
+</head>
+<body class:list={[{ 'is-home': home }]}>
+  <Nav active={active} home={home} />
+  <slot />
+  <script>
+    // Bấm vào tên (nút đen) để về trang chủ; trang chủ tự xử lý lật về mặt trước
+    const bio = document.getElementById('bio');
+    if (bio && !document.body.classList.contains('is-home')) {
+      const goHome = (e: Event) => { if ((e.target as HTMLElement).tagName !== 'A') location.href = '/'; };
+      bio.addEventListener('click', goHome);
+      bio.addEventListener('keydown', (e) => { if (e.key === 'Enter') goHome(e); });
+    }
+  </script>
+</body>
+</html>

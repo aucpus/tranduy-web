@@ -1,9 +1,6 @@
-[[headers]]
-  for = "/content/*"
-  [headers.values]
-    Cache-Control = "no-cache"
+[build]
+  command = "npm run build"
+  publish = "dist"
 
-[[headers]]
-  for = "/images/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, noimageindex"
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,5 @@
+/images/*
+  X-Robots-Tag: noindex, noimageindex
+
+/admin/*
+  X-Robots-Tag: noindex

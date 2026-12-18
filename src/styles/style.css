@@ -119,3 +119,42 @@ button { font: inherit; border: none; cursor: pointer; }
 .soon { min-height: calc(100vh - 100px - 4vh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
 .soon img { width: clamp(96px, 14vw, 160px); height: auto; }
 .soon p { font-size: 12pt; }
+
+/* ===== Trang con: dự án, sản phẩm, blog ===== */
+.page { padding: 100px 0 80px; max-width: 760px; margin: 0 auto; }
+.page--wide { max-width: none; }
+.page-head { margin-bottom: 40px; }
+.page-head h1 { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 700; font-size: clamp(28px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin: 6px 0 12px; }
+.page--wide .page-head h1 { font-size: clamp(40px, 9vw, 120px); }
+.muted { color: #8a8a8a; }
+.lead { font-size: 13pt; line-height: 1.4; max-width: 60ch; margin-top: 10px; }
+.btn { display: inline-block; margin-top: 16px; padding: 7px 16px; background: #000; color: #fff; }
+.btn:hover { background: #333; }
+.cover { width: 100%; height: auto; display: block; margin-bottom: 32px; }
+.prose { font-size: 12pt; line-height: 1.6; font-weight: 400; }
+.prose > * + * { margin-top: 1em; }
+.prose h2, .prose h3 { font-weight: 600; line-height: 1.25; margin-top: 1.8em; }
+.prose h2 { font-size: 16pt; } .prose h3 { font-size: 13pt; }
+.prose a { text-decoration: underline; }
+.prose img { max-width: 100%; height: auto; display: block; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose blockquote { border-left: 3px solid #000; padding-left: 1em; color: #444; }
+.prose code { background: #f1f1f1; padding: 1px 4px; font-size: .92em; }
+.prose pre { background: #f4f4f4; padding: 12px; overflow-x: auto; }
+.gallery { display: flex; flex-direction: column; gap: 1vh; margin-top: 40px; }
+.gallery img { width: 100%; height: auto; display: block; background: #f4f4f4; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 60px; padding-top: 12px; border-top: 1px solid #000; }
+.pager a:hover { text-decoration: underline; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vh 1vh; }
+.card h2 { font: inherit; font-weight: 600; margin: 8px 0 2px; }
+.card p { margin-top: 4px; max-width: 50ch; }
+.card__img { aspect-ratio: 4 / 3; background: #EFEFEF; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.card:hover .card__img img { transform: scale(1.03); }
+.card__img span { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 20pt; padding: 1em; text-align: center; }
+.postRow { display: block; }
+.projLink { display: inline-block; vertical-align: top; padding: 6px 10px; margin: 0 5px 5px 0; background: #EFEFEF; }
+.projLink:hover { background: #000; color: #fff; }
+.usecredits h2 a:hover { text-decoration: underline; }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .page { padding-top: 0; } .cards { grid-template-columns: 1fr; } .pager { flex-wrap: wrap; } }
