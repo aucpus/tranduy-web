@@ -121,7 +121,7 @@ const soon = !!site.portfolio_coming_soon;
   const blocks = grid ? [...grid.querySelectorAll<HTMLElement>('.useblock')] : [];
   const rows = [...document.querySelectorAll<HTMLElement>('.projItem')];
   const match = (n: HTMLElement) => !current || JSON.parse(n.dataset.services || '[]').includes(current);
-  const colCount = () => (innerWidth <= 640 ? 1 : innerWidth <= 900 ? 2 : 3);
+  const colCount = () => (innerWidth <= 640 ? 1 : innerWidth <= 900 ? 2 : innerWidth <= 1280 ? 3 : 4);
   let lastCols = 0;
   function layout() {
     if (!grid) return;
