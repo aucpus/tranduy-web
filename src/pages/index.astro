@@ -17,7 +17,7 @@ const soon = !!site.portfolio_coming_soon;
       <section class="front" id="homeView">
         <div class="home">
           <h1 class="logo" id="logo" aria-label={site.logo_text || site.name}>
-            <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text id="logoText" x="0" y="0" font-size="200">{[...(site.logo_text || site.name)].map((c) => <tspan>{c}</tspan>)}</text></svg>
+            <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMinYMax meet"><text id="logoText" x="0" y="0" font-size="200">{site.logo_text || site.name}</text></svg>
           </h1>
           <div class="squares">
             {site.photo && <div class="square"><img src={site.photo} alt={site.name} /></div>}
@@ -99,9 +99,13 @@ const soon = !!site.portfolio_coming_soon;
     const b = logoText.getBBox();
     if (!b.width) return;
     logoSvg.setAttribute('viewBox', `${b.x} ${b.y + b.height * 0.12} ${b.width} ${b.height * 0.88}`);
+    // Safari không tự tính lại chiều cao SVG khi đổi viewBox → đặt tỉ lệ rõ ràng
+    logoSvg.style.aspectRatio = `${b.width} / ${b.height * 0.88}`;
+    logoSvg.style.height = 'auto';
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitLogo);
   setTimeout(fitLogo, 300);
+  addEventListener('load', fitLogo);
 
   // bảo vệ ảnh cá nhân: chặn chuột phải / kéo thả ảnh ở trang chủ
   document.querySelectorAll('.square').forEach((sq) =>
