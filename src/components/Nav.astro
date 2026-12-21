@@ -13,9 +13,9 @@ const viewHref = (v: string) => (home ? `?s=${v}` : `/?s=${v}`);
         {' '}{site.bio}{' '}{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
       </span></span>
     </div>
-    <a class:list={['topnav__btn', { active: active === 'portfolio' }]} data-view="portfolio" href={viewHref('portfolio')}>{site.portfolio_label || 'Design Portfolio'}</a>
     <a class:list={['topnav__btn', { active: active === 'products' }]} href="/products/">{site.products_label || 'Products'}</a>
-    <a class:list={['topnav__btn', { active: active === 'blog' }]} href="/blog/">{site.blog_label || 'Blog'}</a>
+    <a class:list={['topnav__btn', { active: active === 'portfolio' }]} data-view="portfolio" href={viewHref('portfolio')}>{site.portfolio_label || 'Design Portfolio'}</a>
+    {site.show_blog_in_nav !== false && <a class:list={['topnav__btn', { active: active === 'blog' }]} href="/blog/">{site.blog_label || 'Blog'}</a>}
     {(site.nav_left || []).map((l: any) => <a class="topnav__btn" href={l.url} {...ext(l)}>{l.label}</a>)}
   </div>
   <div class="topnav__group" id="navRight">

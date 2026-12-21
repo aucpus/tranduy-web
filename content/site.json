@@ -5,8 +5,8 @@
   "email": "hello@tranduy.id.vn",
   "photo": "/images/uploads/Ảnh 3x4.jpg",
   "icon": "/images/uploads/smiley.svg",
-  "portfolio_label": "Design Portfolio",
-  "products_label": "Products",
+  "portfolio_label": "UX",
+  "products_label": "Products Design",
   "blog_label": "Blog",
   "portfolio_coming_soon": true,
   "coming_soon_text": "Chưa sẵn sàng, Duy sẽ cập nhật sau.",
@@ -15,23 +15,19 @@
   "filter_all_label": "All",
   "nav_left": [
     {
-      "label": "Motion Reel",
-      "url": "https://www.behance.net/"
-    },
-    {
-      "label": "Product Design Course",
+      "label": "My Course",
       "url": "/product-design/",
       "new_tab": true
     }
   ],
   "nav_right": [
     {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/"
+      "label": "Facebook",
+      "url": "https://www.facebook.com/"
     },
     {
-      "label": "Get in Touch",
-      "url": "mailto:hello@tranduy.id.vn"
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
     }
   ],
   "info_columns": [
@@ -171,5 +167,6 @@
   ],
   "seo_title": "Tran Duy – Graphic, Motion & HMI/UX Designer",
   "seo_description": "Portfolio of Tran Duy: graphic design, motion design and automotive HMI/UX.",
-  "og_image": "/images/og-default.png"
+  "og_image": "/images/og-default.png",
+  "show_blog_in_nav": false
 }

@@ -31,6 +31,7 @@ collections:
           - { name: coming_soon_image, label: "Portfolio: ảnh/logo kèm thông báo", widget: image, required: false }
           - { name: products_label, label: "Tên nút Products", widget: string, default: "Products" }
           - { name: blog_label, label: "Tên nút Blog", widget: string, default: "Blog" }
+          - { name: show_blog_in_nav, label: "Hiện nút Blog trên menu", widget: boolean, default: true, required: false }
           - { name: info_label, label: "Tên nút Information", widget: string }
           - { name: filter_all_label, label: "Chữ nút lọc 'Tất cả'", widget: string, default: "All" }
           - name: nav_left
