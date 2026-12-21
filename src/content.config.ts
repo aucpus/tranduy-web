@@ -9,6 +9,8 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     services: z.array(z.string()).default([]),
+    type: z.string().nullish(),
+    users: z.string().nullish(),
     date: z.coerce.date().optional(),
     gallery: z.array(img).nullish().transform((g) => g ?? []),
     summary: z.string().nullish(),

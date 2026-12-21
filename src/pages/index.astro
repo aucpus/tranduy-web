@@ -7,7 +7,10 @@ import { site, isExternal, getWork } from '../lib/site';
 
 const work = await getWork();
 const imgsOf = (p: any) => (p.data.gallery || []).map((g: any) => g.image).filter(Boolean);
-const services = [...new Set(work.flatMap((p) => p.data.services))].sort();
+const order: string[] = site.portfolio_filters || [];
+const rank = (s: string) => (order.indexOf(s) + 1 || 999);
+const services = [...new Set(work.flatMap((p) => p.data.services))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+const credit = (p: any) => [p.data.type || p.data.services.join(', '), p.data.users].filter(Boolean).join(' · ');
 const soon = !!site.portfolio_coming_soon;
 ---
 <Base home>
@@ -45,7 +48,7 @@ const soon = !!site.portfolio_coming_soon;
               {work.filter((p) => imgsOf(p).length).map((p, i) => (
                 <div class="useblock" data-services={JSON.stringify(p.data.services)}>
                   <Carousel images={imgsOf(p)} title={p.data.title} eager={i < 6} />
-                  <div class="usecredits"><h2><a href={`/work/${p.id}/`}>{p.data.title}</a><span class="studiocredit">{p.data.services.join(', ')}</span></h2></div>
+                  <div class="usecredits"><h2><a href={`/work/${p.id}/`}>{p.data.title}</a><span class="studiocredit">{credit(p)}</span></h2></div>
                 </div>
               ))}
             </div>
@@ -54,7 +57,7 @@ const soon = !!site.portfolio_coming_soon;
                 <div class="projItem" data-services={JSON.stringify(p.data.services)}>
                   <div class="projTitle">
                     <p>{p.data.title}</p>
-                    <p class="muted">{p.data.services.join(', ')}</p>
+                    <p class="muted">{credit(p)}</p>
                     <p class="muted">{p.data.date?.getFullYear()}</p>
                   </div>
                   <div class="projContent">
