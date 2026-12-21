@@ -158,3 +158,71 @@ button { font: inherit; border: none; cursor: pointer; }
 .usecredits h2 a:hover { text-decoration: underline; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .page { padding-top: 0; } .cards { grid-template-columns: 1fr; } .pager { flex-wrap: wrap; } }
+
+/* ===== Nút đổi giao diện ===== */
+.themeToggle { display: block; width: 100%; height: 100%; padding: 0; background: transparent; cursor: pointer; }
+.themeToggle .ti { display: none; width: 100%; height: 100%; }
+.themeToggle .ti svg, .themeToggle .ti img { width: 100%; height: 100%; display: block; object-fit: cover; }
+html:not([data-theme]) .ti--light, [data-theme="color"] .ti--color, [data-theme="dark"] .ti--dark { display: block; }
+.square--toggle::after { display: none; }
+.square--toggle:hover, .themeToggle--float:hover { transform: scale(1.04); }
+.square--toggle, .themeToggle--float { transition: transform .2s; }
+.themeToggle--float { position: fixed; right: 1vh; bottom: 1vh; width: 40px; height: 40px; z-index: 30; }
+
+/* ===== Giao diện "Make color" ===== */
+[data-theme="color"] { --c1: #FF5A3C; --c2: #FF9F1C; --c3: #FFC83D; --c4: #1FB86B; --c5: #2F7CF6; --c6: #8B5CF6; --c7: #FF4FA3; }
+[data-theme="color"] body { background: #FFF8EC; color: #1a1a1a; }
+[data-theme="color"] .topnav__btn { color: #fff; border-radius: 999px; transition: transform .15s; }
+[data-theme="color"] .topnav__btn:hover { transform: rotate(-3deg) translateY(-2px); }
+[data-theme="color"] #navLeft .topnav__btn:nth-of-type(6n+1) { background: var(--c1); }
+[data-theme="color"] #navLeft .topnav__btn:nth-of-type(6n+2) { background: var(--c5); }
+[data-theme="color"] #navLeft .topnav__btn:nth-of-type(6n+3) { background: var(--c4); }
+[data-theme="color"] #navLeft .topnav__btn:nth-of-type(6n+4) { background: var(--c6); }
+[data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+1) { background: var(--c3); color: #1a1a1a; }
+[data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+2) { background: var(--c7); }
+[data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+3) { background: var(--c2); color: #1a1a1a; }
+[data-theme="color"] .topnav__btn.active { box-shadow: 0 0 0 3px #1a1a1a inset; }
+[data-theme="color"] .topnav__bio-full { background: #1a1a1a; border-radius: 18px; }
+[data-theme="color"] .logo tspan:nth-child(7n+1) { fill: var(--c1); }
+[data-theme="color"] .logo tspan:nth-child(7n+2) { fill: var(--c2); }
+[data-theme="color"] .logo tspan:nth-child(7n+3) { fill: var(--c3); }
+[data-theme="color"] .logo tspan:nth-child(7n+4) { fill: var(--c4); }
+[data-theme="color"] .logo tspan:nth-child(7n+5) { fill: var(--c5); }
+[data-theme="color"] .logo tspan:nth-child(7n+6) { fill: var(--c6); }
+[data-theme="color"] .logo tspan:nth-child(7n+7) { fill: var(--c7); }
+[data-theme="color"] .square { border-radius: 14px; }
+[data-theme="color"] .filterButton, [data-theme="color"] .projLink { background: #FFE3B8; border-radius: 999px; }
+[data-theme="color"] .filterButton.active, [data-theme="color"] .filterButton:hover,
+[data-theme="color"] .projLink:hover { background: var(--c5); color: #fff; }
+[data-theme="color"] .projItem { border-color: var(--c1); }
+[data-theme="color"] .projTitle:hover, [data-theme="color"] .projItem.open .projTitle { background: var(--c6); color: #fff; }
+[data-theme="color"] .btn { background: var(--c1); border-radius: 999px; }
+[data-theme="color"] .btn:hover { background: var(--c6); }
+[data-theme="color"] .useblock { background: transparent; }
+[data-theme="color"] .card__img { background: #FFE3B8; border-radius: 12px; }
+[data-theme="color"] .page-head h1 { color: var(--c5); }
+[data-theme="color"] .prose a, [data-theme="color"] .info-sec a[href] { color: var(--c5); }
+[data-theme="color"] ::-webkit-scrollbar-thumb { background: var(--c1); }
+
+/* ===== Giao diện Dark ===== */
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="dark"] body { background: #111; color: #EDEDED; }
+[data-theme="dark"] .topnav__btn, [data-theme="dark"] .filterButton, [data-theme="dark"] .projLink { background: #222; }
+[data-theme="dark"] .topnav__btn:hover, [data-theme="dark"] .filterButton:hover { background: #333; }
+[data-theme="dark"] .topnav__btn.active, [data-theme="dark"] .filterButton.active,
+[data-theme="dark"] .topnav__bio-full { background: #EDEDED; color: #111; }
+[data-theme="dark"] .logo text { fill: #EDEDED; }
+[data-theme="dark"] .square, [data-theme="dark"] .card__img, [data-theme="dark"] .carousel,
+[data-theme="dark"] .gallery img { background: #1c1c1c; }
+[data-theme="dark"] .useblock { background: transparent; }
+[data-theme="dark"] .projItem { border-color: #444; }
+[data-theme="dark"] .projTitle:hover, [data-theme="dark"] .projItem.open .projTitle,
+[data-theme="dark"] .projLink:hover { background: #EDEDED; color: #111; }
+[data-theme="dark"] .carousel-ui button, [data-theme="dark"] .carousel-counter { background: #222; }
+[data-theme="dark"] .btn { background: #EDEDED; color: #111; }
+[data-theme="dark"] .btn:hover { background: #ccc; }
+[data-theme="dark"] .muted, [data-theme="dark"] .studiocredit { color: #8f8f8f; }
+[data-theme="dark"] .prose blockquote { border-color: #EDEDED; color: #bbb; }
+[data-theme="dark"] .prose code, [data-theme="dark"] .prose pre { background: #1e1e1e; }
+[data-theme="dark"] .pager { border-color: #EDEDED; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #EDEDED; }

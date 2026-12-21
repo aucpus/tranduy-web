@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Carousel from '../components/Carousel.astro';
 import RichText from '../components/RichText.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { site, isExternal, getWork } from '../lib/site';
 
 const work = await getWork();
@@ -16,11 +17,11 @@ const soon = !!site.portfolio_coming_soon;
       <section class="front" id="homeView">
         <div class="home">
           <h1 class="logo" id="logo" aria-label={site.logo_text || site.name}>
-            <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text id="logoText" x="0" y="0" font-size="200">{site.logo_text || site.name}</text></svg>
+            <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text id="logoText" x="0" y="0" font-size="200">{[...(site.logo_text || site.name)].map((c) => <tspan>{c}</tspan>)}</text></svg>
           </h1>
           <div class="squares">
             {site.photo && <div class="square"><img src={site.photo} alt={site.name} /></div>}
-            {site.icon && <div class="square"><img src={site.icon} alt="" /></div>}
+            <div class="square square--toggle"><ThemeToggle icon={site.icon} /></div>
           </div>
         </div>
       </section>

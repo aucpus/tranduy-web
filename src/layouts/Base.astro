@@ -1,5 +1,6 @@
 ---
 import Nav from '../components/Nav.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/style.css';
 import { site } from '../lib/site';
 interface Props {
@@ -35,12 +36,23 @@ const ogImage = new URL(image || site.og_image || '/images/og-default.png', Astr
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+  <script is:inline>try{var t=localStorage.getItem('theme');if(t==='color'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
   <slot name="head" />
 </head>
 <body class:list={[{ 'is-home': home }]}>
   <Nav active={active} home={home} />
   <slot />
+  {!home && <ThemeToggle icon={site.icon} floating />}
   <script>
+    // Đổi giao diện: light → color → dark
+    const THEMES = ['light', 'color', 'dark'];
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme || 'light';
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      if (next === 'light') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    }));
+
     // Bấm vào tên (nút đen) để về trang chủ; trang chủ tự xử lý lật về mặt trước
     const bio = document.getElementById('bio');
     if (bio && !document.body.classList.contains('is-home')) {
