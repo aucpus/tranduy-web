@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { p, newer, older } = Astro.props;
 const { Content } = await render(p);
 ---
-<Base title={p.data.title} description={p.data.description} image={p.data.cover} active="blog" type="article">
+<Base title={p.data.title} description={p.data.description} image={p.data.cover} active="ux" type="article">
   <Fragment slot="head">
     <meta property="article:published_time" content={p.data.date.toISOString()} />
   </Fragment>
@@ -25,9 +25,9 @@ const { Content } = await render(p);
       <div class="prose"><Content /></div>
     </article>
     <nav class="pager">
-      {older ? <a href={`/blog/${older.id}/`}>← {older.data.title}</a> : <span />}
-      <a href="/blog/">Tất cả bài viết</a>
-      {newer ? <a href={`/blog/${newer.id}/`}>{newer.data.title} →</a> : <span />}
+      {older ? <a href={`/ux/${older.id}/`}>← {older.data.title}</a> : <span />}
+      <a href="/ux/">Tất cả bài viết</a>
+      {newer ? <a href={`/ux/${newer.id}/`}>{newer.data.title} →</a> : <span />}
     </nav>
   </main>
 </Base>

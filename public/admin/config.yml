@@ -30,8 +30,8 @@ collections:
           - { name: coming_soon_text, label: "Portfolio: nội dung thông báo", widget: string, required: false }
           - { name: coming_soon_image, label: "Portfolio: ảnh/logo kèm thông báo", widget: image, required: false }
           - { name: products_label, label: "Tên nút Products", widget: string, default: "Products" }
-          - { name: blog_label, label: "Tên nút Blog", widget: string, default: "Blog" }
-          - { name: show_blog_in_nav, label: "Hiện nút Blog trên menu", widget: boolean, default: true, required: false }
+          - { name: ux_label, label: "Tên nút UX", widget: string, default: "UX" }
+          - { name: show_products_in_nav, label: "Hiện nút Products trên menu", widget: boolean, default: false, required: false }
           - { name: info_label, label: "Tên nút Information", widget: string }
           - { name: filter_all_label, label: "Chữ nút lọc 'Tất cả'", widget: string, default: "All" }
           - name: nav_left
@@ -124,11 +124,11 @@ collections:
       - { name: body, label: "Nội dung", widget: markdown, required: false }
       - { name: draft, label: "Bản nháp (chưa hiện trên web)", widget: boolean, default: false, required: false }
 
-  # ----- Blog: mỗi bài 1 trang /blog/<tên>/
-  - name: blog
-    label: "Blog"
+  # ----- UX: mỗi bài 1 trang /ux/<tên>/
+  - name: ux
+    label: "UX (bài viết)"
     label_singular: "bài viết"
-    folder: content/blog
+    folder: content/ux
     create: true
     extension: md
     format: frontmatter

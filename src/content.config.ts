@@ -31,8 +31,8 @@ const products = defineCollection({
   }),
 });
 
-const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './content/blog' }),
+const ux = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './content/ux' }),
   schema: z.object({
     title: z.string(),
     description: z.string().nullish(),
@@ -43,4 +43,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { work, products, blog };
+export const collections = { work, products, ux };

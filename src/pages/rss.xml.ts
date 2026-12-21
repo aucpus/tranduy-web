@@ -5,11 +5,11 @@ import { getPosts } from '../lib/site';
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: 'Blog – Tran Duy',
+    title: 'UX – Tran Duy',
     description: 'Ghi chép của Tran Duy về graphic, motion và HMI/UX.',
     site: context.site!,
     items: posts.map((p) => ({
-      title: p.data.title, description: p.data.description || '', pubDate: p.data.date, link: `/blog/${p.id}/`,
+      title: p.data.title, description: p.data.description || '', pubDate: p.data.date, link: `/ux/${p.id}/`,
     })),
     customData: '<language>vi</language>',
   });

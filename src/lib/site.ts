@@ -9,4 +9,4 @@ const byDate = (a: any, b: any) => (b.data.date?.valueOf() || 0) - (a.data.date?
 
 export const getWork = async () => (await getCollection('work', (e) => !e.data.draft)).sort(byDate);
 export const getProducts = async () => (await getCollection('products', (e) => !e.data.draft)).sort(byDate);
-export const getPosts = async () => (await getCollection('blog', (e) => !e.data.draft)).sort(byDate);
+export const getPosts = async () => (await getCollection('ux', (e) => !e.data.draft)).sort(byDate);

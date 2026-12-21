@@ -3,13 +3,13 @@ import Base from '../../layouts/Base.astro';
 import { site, fmtDate, getPosts } from '../../lib/site';
 const posts = await getPosts();
 ---
-<Base title={site.blog_label || 'Blog'} description="Ghi chép của Tran Duy về graphic, motion và thiết kế giao diện ô tô (HMI/UX)." active="blog">
+<Base title={site.ux_label || 'UX'} description="Những điều Tran Duy học và nghiên cứu về UX, HMI và thiết kế sản phẩm." active="ux">
   <main class="page page--wide">
-    <header class="page-head"><h1>{site.blog_label || 'Blog'}</h1></header>
+    <header class="page-head"><h1>{site.ux_label || 'UX'}</h1></header>
     {posts.length === 0 && <p class="muted">Chưa có bài viết.</p>}
     <div class="list">
       {posts.map((p) => (
-        <a class="projItem postRow" href={`/blog/${p.id}/`}>
+        <a class="projItem postRow" href={`/ux/${p.id}/`}>
           <div class="projTitle">
             <p>{p.data.title}</p>
             <p class="muted">{p.data.tags.join(', ')}</p>
