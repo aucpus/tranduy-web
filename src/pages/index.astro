@@ -158,11 +158,25 @@ const soon = !!site.portfolio_coming_soon;
   const container = $('#container');
   const backs: Record<string, HTMLElement> = { portfolio: $('#portfolioView'), info: $('#infoView') };
   const setFrontHeight = () => {
+    const vh = document.documentElement.clientHeight || innerHeight;
     const top = container.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(container).paddingTop);
-    container.style.setProperty('--front-h', `${innerHeight - top - innerHeight * 0.02}px`);
+    container.style.setProperty('--front-h', `${Math.max(vh - top - vh * 0.02, vh * 0.5)}px`);
   };
   setFrontHeight();
   addEventListener('resize', setFrontHeight);
+  // Safari đôi khi đo sai lúc trang vừa tải → đo lại khi font/ảnh tải xong
+  addEventListener('load', setFrontHeight);
+  addEventListener('pageshow', setFrontHeight);
+  document.fonts?.ready.then(setFrontHeight);
+  setTimeout(setFrontHeight, 500);
+  // ?debug=1: hiện số đo để kiểm tra lỗi hiển thị trên trình duyệt khác
+  if (new URLSearchParams(location.search).has('debug')) setTimeout(() => {
+    const r = (sel: string) => { const e = document.querySelector(sel); if (!e) return '-'; const b = e.getBoundingClientRect(); return `${Math.round(b.top)}/${Math.round(b.height)}`; };
+    const d = document.createElement('pre');
+    d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;background:#ff0;color:#000;padding:8px;font:12px monospace';
+    d.textContent = `vh ${innerHeight} ch ${document.documentElement.clientHeight}\nfront-h ${container.style.getPropertyValue('--front-h')}\ncontainer ${r('#container')} flipper ${r('.flipper')}\nfront ${r('#homeView')} home ${r('.home')}\nsvg ${r('#logoSvg')} vb ${logoSvg.getAttribute('viewBox')}\n${navigator.userAgent.slice(-40)}`;
+    document.body.appendChild(d);
+  }, 1500);
   let hideTimer: number;
   function go(name: string, push = true) {
     clearTimeout(hideTimer);
