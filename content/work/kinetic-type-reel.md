@@ -6,4 +6,5 @@ gallery:
   - image: "/images/uploads/project5-1.svg"
   - image: "/images/uploads/project5-2.svg"
 summary: ""
+draft: true
 ---

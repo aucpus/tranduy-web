@@ -27,6 +27,7 @@ collections:
           - { name: icon, label: "Ô vuông 2 (icon)", widget: image, required: false }
           - { name: portfolio_label, label: "Tên nút Portfolio", widget: string }
           - { name: portfolio_coming_soon, label: "Portfolio: tạm ẩn dự án, hiện thông báo 'chưa sẵn sàng'", widget: boolean, default: false, required: false }
+          - { name: portfolio_filters, label: "Thứ tự nút lọc Portfolio (vd: Web, App, Màn hình)", widget: list, required: false }
           - { name: coming_soon_text, label: "Portfolio: nội dung thông báo", widget: string, required: false }
           - { name: coming_soon_image, label: "Portfolio: ảnh/logo kèm thông báo", widget: image, required: false }
           - { name: products_label, label: "Tên nút Products", widget: string, default: "Products" }
@@ -85,7 +86,9 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { name: title, label: "Tên dự án", widget: string }
-      - { name: services, label: "Hạng mục (dùng cho bộ lọc)", widget: list }
+      - { name: services, label: "Hạng mục (dùng cho bộ lọc: Web, App, Màn hình…)", widget: list }
+      - { name: type, label: "Loại hiển thị (vd: App mobile, Tablet, Kiosk)", widget: string, required: false }
+      - { name: users, label: "Người dùng", widget: string, required: false }
       - { name: date, label: "Ngày", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
       - { name: summary, label: "Mô tả ngắn (hiện trên Google và khi share)", widget: text, required: false }
       - name: gallery

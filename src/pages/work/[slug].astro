@@ -16,7 +16,7 @@ const imgs = p.data.gallery.map((g: any) => g.image);
   <main class="page">
     <header class="page-head">
       <h1>{p.data.title}</h1>
-      <p class="muted">{p.data.services.join(', ')}{p.data.date && ` · ${p.data.date.getFullYear()}`}</p>
+      <p class="muted">{[p.data.type || p.data.services.join(', '), p.data.users].filter(Boolean).join(' · ')}{p.data.date && ` · ${p.data.date.getFullYear()}`}</p>
       {p.data.summary && <p class="lead">{p.data.summary}</p>}
     </header>
     <div class="prose"><Content /></div>
