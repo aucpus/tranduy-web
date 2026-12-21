@@ -51,13 +51,11 @@ const ogImage = new URL(image || site.og_image || '/images/og-default.png', Astr
       const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
       if (next === 'light') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
       try { localStorage.setItem('theme', next); localStorage.setItem('themeSeen', '1'); } catch (e) {}
-      document.querySelectorAll('[data-theme-toggle]').forEach((x) => x.classList.remove('hint', 'is-hinting'));
     }));
-    // Khách chưa từng bấm: nút lắc nhẹ định kỳ, nhãn gợi ý hiện 3 giây sau khi vào trang
-    let seen = false; try { seen = !!localStorage.getItem('themeSeen'); } catch (e) {}
-    if (!seen) document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+    // Nút lắc nhẹ định kỳ; nhãn gợi ý hiện sau 2 giây, giữ 5 giây, lặp lại
+    document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
       b.classList.add('hint');
-      // Hiện nhãn sau 2 giây, giữ 5 giây, ẩn 5 giây rồi lặp lại (dừng khi khách đã bấm)
+      // Hiện nhãn sau 2 giây, giữ 5 giây, ẩn 5 giây rồi lặp lại 
       const show = () => {
         if (!b.classList.contains('hint')) return;
         b.classList.add('is-hinting');
