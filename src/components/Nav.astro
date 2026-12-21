@@ -18,6 +18,9 @@ const viewHref = (v: string) => (home ? `?s=${v}` : `/?s=${v}`);
     <a class:list={['topnav__btn', { active: active === 'ux' }]} href="/ux/">{site.ux_label || 'UX'}</a>
     {(site.nav_left || []).map((l: any) => <a class="topnav__btn" href={l.url} {...ext(l)}>{l.label}</a>)}
   </div>
+  <a class="topnav__logo" href="/" aria-label="Tran Duy – trang chủ">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="89.5" fill="none" stroke="currentColor" stroke-width="21"/><circle cx="100" cy="100" r="58.5" fill="none" stroke="currentColor" stroke-width="14"/></svg>
+  </a>
   <div class="topnav__group" id="navRight">
     {(site.nav_right || []).map((l: any) => <a class="topnav__btn" href={l.url} {...ext(l)}>{l.label}</a>)}
     <a class:list={['topnav__btn', { active: active === 'info' }]} data-view="info" href={viewHref('info')}>{site.info_label || 'Information'}</a>

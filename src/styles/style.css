@@ -247,3 +247,15 @@ html:not([data-theme]) .ti--light, [data-theme="color"] .ti--color, [data-theme=
 @media (hover: none) { .themeTip { display: none; } }
 [data-theme="color"] .themeTip { box-shadow: 0 0 0 2px #fff; }
 [data-theme="dark"] .themeTip { box-shadow: 0 0 0 2px #111; }
+
+/* ===== Logo vòng tròn giữa menu ===== */
+.topnav__logo { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: block; width: 30px; height: 30px; color: #000; transition: transform .3s; }
+.topnav__logo svg { width: 100%; height: 100%; display: block; }
+.topnav__logo:hover { transform: translateX(-50%) rotate(90deg) scale(1.08); }
+[data-theme="dark"] .topnav__logo { color: #EDEDED; }
+[data-theme="color"] .topnav__logo { color: #2F4A22; }
+@media (max-width: 640px) {
+  .topnav__logo { position: static; transform: none; order: -1; width: 100%; height: 34px; margin-bottom: 6px; }
+  .topnav__logo svg { width: 34px; margin: 0 auto; }
+  .topnav__logo:hover { transform: none; }
+}
