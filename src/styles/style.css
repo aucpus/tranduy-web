@@ -180,7 +180,7 @@ html:not([data-theme]) .ti--light, [data-theme="color"] .ti--color, [data-theme=
 [data-theme="color"] #navLeft .topnav__btn:nth-of-type(6n+4) { background: var(--c6); }
 [data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+1) { background: var(--c3); color: #1a1a1a; }
 [data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+2) { background: var(--c7); }
-[data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+3) { background: var(--c2); color: #1a1a1a; }
+[data-theme="color"] #navRight .topnav__btn:nth-of-type(3n+3) { background: #2F4A22; color: #FFC83D; }
 [data-theme="color"] .topnav__btn.active { box-shadow: 0 0 0 3px #1a1a1a inset; }
 [data-theme="color"] .topnav__bio-full { background: #1a1a1a; border-radius: 18px; }
 [data-theme="color"] .logo text { fill: #2F4A22; }
