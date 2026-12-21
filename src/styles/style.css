@@ -171,7 +171,7 @@ html:not([data-theme]) .ti--light, [data-theme="color"] .ti--color, [data-theme=
 
 /* ===== Giao diện "Make color" ===== */
 [data-theme="color"] { --c1: #FF5A3C; --c2: #FF9F1C; --c3: #FFC83D; --c4: #1FB86B; --c5: #2F7CF6; --c6: #8B5CF6; --c7: #FF4FA3; }
-[data-theme="color"] body { background: #FFF8EC; color: #1a1a1a; }
+[data-theme="color"] body { background: #fff; color: #1a1a1a; }
 [data-theme="color"] .topnav__btn { color: #fff; border-radius: 999px; transition: transform .15s; }
 [data-theme="color"] .topnav__btn:hover { transform: rotate(-3deg) translateY(-2px); }
 [data-theme="color"] #navLeft .topnav__btn:nth-of-type(6n+1) { background: var(--c1); }
@@ -245,5 +245,5 @@ html:not([data-theme]) .ti--light, [data-theme="color"] .ti--color, [data-theme=
 .themeToggle .ti { transform-origin: 50% 60%; }
 @media (prefers-reduced-motion: reduce) { .themeToggle.hint .ti { animation: none; } }
 @media (hover: none) { .themeTip { display: none; } }
-[data-theme="color"] .themeTip { box-shadow: 0 0 0 2px #FFF8EC; }
+[data-theme="color"] .themeTip { box-shadow: 0 0 0 2px #fff; }
 [data-theme="dark"] .themeTip { box-shadow: 0 0 0 2px #111; }
