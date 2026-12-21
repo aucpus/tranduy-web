@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, fmtDate, getPosts } from '../../lib/site';
+const posts = await getPosts();
+---
+<Base title={site.ux_label || 'UX'} description="Những điều Tran Duy học và nghiên cứu về UX, HMI và thiết kế sản phẩm." active="ux">
+  <main class="page page--wide">
+    <header class="page-head"><h1>{site.ux_label || 'UX'}</h1></header>
+    {posts.length === 0 && <p class="muted">Chưa có bài viết.</p>}
+    <div class="list">
+      {posts.map((p) => (
+        <a class="projItem postRow" href={`/ux/${p.id}/`}>
+          <div class="projTitle">
+            <p>{p.data.title}</p>
+            <p class="muted">{p.data.tags.join(', ')}</p>
+            <p class="muted">{fmtDate(p.data.date)}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>

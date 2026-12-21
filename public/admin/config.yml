@@ -1,0 +1,145 @@
+backend:
+  name: github
+  repo: aucpus/tranduy-web
+  branch: main
+  commit_messages:
+    update: "Cập nhật {{collection}}: {{slug}}"
+
+locale: vi
+site_url: https://tranduy.id.vn
+display_url: https://tranduy.id.vn
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: settings
+    label: "Nội dung trang"
+    files:
+      - name: site
+        label: "Thông tin chung, menu & Information"
+        file: content/site.json
+        fields:
+          - { name: name, label: "Tên trên nút đen (góc trái)", widget: string }
+          - { name: logo_text, label: "Chữ lớn ở trang chủ", widget: string }
+          - { name: bio, label: "Giới thiệu (hiện khi rê chuột vào tên)", widget: text }
+          - { name: email, label: "Email", widget: string, required: false }
+          - { name: photo, label: "Ô vuông 1 (ảnh chân dung – nên dùng ảnh vuông ~300×300px)", widget: image, required: false }
+          - { name: icon, label: "Ô vuông 2 (icon)", widget: image, required: false }
+          - { name: portfolio_label, label: "Tên nút Portfolio", widget: string }
+          - { name: portfolio_coming_soon, label: "Portfolio: tạm ẩn dự án, hiện thông báo 'chưa sẵn sàng'", widget: boolean, default: false, required: false }
+          - { name: coming_soon_text, label: "Portfolio: nội dung thông báo", widget: string, required: false }
+          - { name: coming_soon_image, label: "Portfolio: ảnh/logo kèm thông báo", widget: image, required: false }
+          - { name: products_label, label: "Tên nút Products", widget: string, default: "Products" }
+          - { name: ux_label, label: "Tên nút UX", widget: string, default: "UX" }
+          - { name: show_products_in_nav, label: "Hiện nút Products trên menu", widget: boolean, default: false, required: false }
+          - { name: info_label, label: "Tên nút Information", widget: string }
+          - { name: filter_all_label, label: "Chữ nút lọc 'Tất cả'", widget: string, default: "All" }
+          - name: nav_left
+            label: "Nút thêm ở menu trái"
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: "Chữ", widget: string }
+              - { name: url, label: "Link", widget: string }
+              - { name: new_tab, label: "Mở trong tab mới", widget: boolean, default: false, required: false }
+          - name: nav_right
+            label: "Nút ở menu phải (trước Information)"
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: "Chữ", widget: string }
+              - { name: url, label: "Link", widget: string }
+              - { name: new_tab, label: "Mở trong tab mới", widget: boolean, default: false, required: false }
+          - name: info_columns
+            label: "Trang Information – các cột"
+            widget: list
+            fields:
+              - { name: span, label: "Độ rộng cột (1–12, trang chia 12 phần)", widget: number, value_type: int, min: 1, max: 12, default: 2 }
+              - name: sections
+                label: "Mục trong cột"
+                widget: list
+                fields:
+                  - { name: title, label: "Tiêu đề (vd: SERVICES)", widget: string, required: false }
+                  - name: items
+                    label: "Dòng / link"
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: label, label: "Chữ", widget: string }
+                      - { name: url, label: "Link (để trống nếu không có)", widget: string, required: false }
+                  - { name: text, label: "Đoạn văn (link viết dạng [chữ](https://...))", widget: text, required: false }
+          - { name: seo_title, label: "Tiêu đề trên Google / tab trình duyệt", widget: string }
+          - { name: seo_description, label: "Mô tả trên Google", widget: text }
+          - { name: og_image, label: "Ảnh xem trước khi share link (1200×630px)", widget: image, required: false }
+
+  # ----- Dự án: mỗi dự án là 1 trang riêng /work/<tên>/
+  - name: work
+    label: "Dự án (Portfolio)"
+    label_singular: "dự án"
+    folder: content/work
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} – {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "Tên dự án", widget: string }
+      - { name: services, label: "Hạng mục (dùng cho bộ lọc)", widget: list }
+      - { name: date, label: "Ngày", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - { name: summary, label: "Mô tả ngắn (hiện trên Google và khi share)", widget: text, required: false }
+      - name: gallery
+        label: "Ảnh (ảnh đầu tiên là ảnh bìa). Để trống = chỉ hiện trong danh sách, không hiện ở lưới ảnh"
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: "Ảnh", widget: image }
+      - { name: body, label: "Câu chuyện dự án (case study)", widget: markdown, required: false }
+      - { name: draft, label: "Bản nháp (chưa hiện trên web)", widget: boolean, default: false, required: false }
+
+  # ----- Sản phẩm: trưng bày, mỗi sản phẩm 1 trang /products/<tên>/
+  - name: products
+    label: "Sản phẩm (Products)"
+    label_singular: "sản phẩm"
+    folder: content/products
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: "Tên sản phẩm", widget: string }
+      - { name: summary, label: "Mô tả ngắn", widget: text, required: false }
+      - { name: date, label: "Ngày", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - { name: cover, label: "Ảnh bìa", widget: image, required: false }
+      - { name: tags, label: "Nhãn (vd: Course, Template)", widget: list, required: false }
+      - { name: link, label: "Link nút bấm (trang khoá học, Behance, Gumroad...)", widget: string, required: false }
+      - { name: link_label, label: "Chữ trên nút bấm", widget: string, required: false, default: "Xem chi tiết" }
+      - name: gallery
+        label: "Ảnh thêm"
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: "Ảnh", widget: image }
+      - { name: body, label: "Nội dung", widget: markdown, required: false }
+      - { name: draft, label: "Bản nháp (chưa hiện trên web)", widget: boolean, default: false, required: false }
+
+  # ----- UX: mỗi bài 1 trang /ux/<tên>/
+  - name: ux
+    label: "UX (bài viết)"
+    label_singular: "bài viết"
+    folder: content/ux
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} – {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: "Tiêu đề", widget: string }
+      - { name: description, label: "Mô tả ngắn 1–2 câu (hiện trên Google và khi share)", widget: text, required: false }
+      - { name: date, label: "Ngày đăng", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { name: cover, label: "Ảnh bìa", widget: image, required: false }
+      - { name: tags, label: "Chủ đề", widget: list, required: false }
+      - { name: body, label: "Nội dung", widget: markdown }
+      - { name: draft, label: "Bản nháp (chưa hiện trên web)", widget: boolean, default: true, required: false }

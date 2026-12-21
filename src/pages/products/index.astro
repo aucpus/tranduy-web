@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, getProducts } from '../../lib/site';
+const items = await getProducts();
+---
+<Base title={site.products_label || 'Products'} description="Sản phẩm, khoá học và tài nguyên thiết kế của Tran Duy." active="products">
+  <main class="page page--wide">
+    <header class="page-head"><h1>{site.products_label || 'Products'}</h1></header>
+    {items.length === 0 && <p class="muted">Chưa có sản phẩm.</p>}
+    <div class="cards">
+      {items.map((p) => (
+        <a class="card" href={`/products/${p.id}/`}>
+          <div class="card__img">{p.data.cover ? <img src={p.data.cover} alt={p.data.title} loading="lazy" /> : <span>{p.data.title}</span>}</div>
+          <h2>{p.data.title}</h2>
+          {p.data.tags.length > 0 && <p class="muted">{p.data.tags.join(', ')}</p>}
+          {p.data.summary && <p>{p.data.summary}</p>}
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>

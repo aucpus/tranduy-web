@@ -1,0 +1,2 @@
+/blog /ux/ 301
+/blog/* /ux/:splat 301

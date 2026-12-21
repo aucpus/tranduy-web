@@ -1,0 +1,28 @@
+---
+import { site, isExternal } from '../lib/site';
+interface Props { active?: string; home?: boolean }
+const { active = '', home = false } = Astro.props;
+const ext = (l: any) => (l.new_tab || isExternal(l.url) ? { target: '_blank', rel: 'noopener' } : {});
+const viewHref = (v: string) => (home ? `?s=${v}` : `/?s=${v}`);
+---
+<nav class="topnav">
+  <div class="topnav__group" id="navLeft">
+    <div class="topnav__bio topnav__bio--expandable" id="bio" role="link" tabindex="0" data-href="/">
+      <span class="topnav__bio-ghost">{site.name}</span>
+      <span class="topnav__bio-full">{site.name}<span class="topnav__bio-more">
+        {' '}{site.bio}{' '}{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      </span></span>
+    </div>
+    <a class:list={['topnav__btn', { active: active === 'portfolio' }]} data-view="portfolio" href={viewHref('portfolio')}>{site.portfolio_label || 'Design Portfolio'}</a>
+    {site.show_products_in_nav && <a class:list={['topnav__btn', { active: active === 'products' }]} href="/products/">{site.products_label || 'Products'}</a>}
+    <a class:list={['topnav__btn', { active: active === 'ux' }]} href="/ux/">{site.ux_label || 'UX'}</a>
+    {(site.nav_left || []).map((l: any) => <a class="topnav__btn" href={l.url} {...ext(l)}>{l.label}</a>)}
+  </div>
+  <a class="topnav__logo" href="/" aria-label="Tran Duy – trang chủ">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="89.5" fill="none" stroke="currentColor" stroke-width="21"/><circle cx="100" cy="100" r="58.5" fill="none" stroke="currentColor" stroke-width="14"/></svg>
+  </a>
+  <div class="topnav__group" id="navRight">
+    {(site.nav_right || []).map((l: any) => <a class="topnav__btn" href={l.url} {...ext(l)}>{l.label}</a>)}
+    <a class:list={['topnav__btn', { active: active === 'info' }]} data-view="info" href={viewHref('info')}>{site.info_label || 'Information'}</a>
+  </div>
+</nav>

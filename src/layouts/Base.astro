@@ -1,0 +1,76 @@
+---
+import Nav from '../components/Nav.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import '../styles/style.css';
+import { site } from '../lib/site';
+interface Props {
+  title?: string; description?: string | null; image?: string | null;
+  noindex?: boolean; active?: string; home?: boolean; type?: string;
+}
+const { title, description, image, noindex = false, active, home = false, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} – ${site.name?.replace(/\.$/, '') || 'Tran Duy'}` : site.seo_title || site.name;
+const desc = description || site.seo_description || site.bio || '';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image || site.og_image || '/images/og-default.png', Astro.site);
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  <meta name="robots" content={noindex ? 'noindex, noimageindex' : 'noimageindex'}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content="Tran Duy">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="alternate" type="application/rss+xml" title="UX – Tran Duy" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+  <script is:inline>try{var t=localStorage.getItem('theme');if(t==='color'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <slot name="head" />
+</head>
+<body class:list={[{ 'is-home': home }]}>
+  <Nav active={active} home={home} />
+  <slot />
+  {!home && <ThemeToggle icon={site.icon} floating />}
+  <script>
+    // Đổi giao diện: light → color → dark
+    const THEMES = ['light', 'color', 'dark'];
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme || 'light';
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      if (next === 'light') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); localStorage.setItem('themeSeen', '1'); } catch (e) {}
+    }));
+    // Nút lắc nhẹ định kỳ; nhãn gợi ý hiện sau 2 giây, giữ 5 giây, lặp lại
+    document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+      b.classList.add('hint');
+      // Hiện nhãn sau 2 giây, giữ 5 giây, ẩn 5 giây rồi lặp lại 
+      const show = () => {
+        if (!b.classList.contains('hint')) return;
+        b.classList.add('is-hinting');
+        setTimeout(() => { b.classList.remove('is-hinting'); setTimeout(show, 5000); }, 5000);
+      };
+      setTimeout(show, 2000);
+    });
+
+    // Bấm vào tên (nút đen) để về trang chủ; trang chủ tự xử lý lật về mặt trước
+    const bio = document.getElementById('bio');
+    if (bio && !document.body.classList.contains('is-home')) {
+      const goHome = (e: Event) => { if ((e.target as HTMLElement).tagName !== 'A') location.href = '/'; };
+      bio.addEventListener('click', goHome);
+      bio.addEventListener('keydown', (e) => { if (e.key === 'Enter') goHome(e); });
+    }
+  </script>
+</body>
+</html>

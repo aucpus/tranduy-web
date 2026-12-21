@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { site, getWork } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((p, i) => ({ params: { slug: p.id }, props: { p, prev: work[i - 1], next: work[i + 1] } }));
+}
+const { p, prev, next } = Astro.props;
+const { Content } = await render(p);
+const imgs = p.data.gallery.map((g: any) => g.image);
+---
+<Base title={p.data.title} description={p.data.summary || `${p.data.title} – ${p.data.services.join(', ')}`}
+  image={imgs[0]?.match(/\.(png|jpe?g|webp)$/i) ? imgs[0] : null} noindex={!!site.portfolio_coming_soon} active="portfolio" type="article">
+  <main class="page">
+    <header class="page-head">
+      <h1>{p.data.title}</h1>
+      <p class="muted">{p.data.services.join(', ')}{p.data.date && ` · ${p.data.date.getFullYear()}`}</p>
+      {p.data.summary && <p class="lead">{p.data.summary}</p>}
+    </header>
+    <div class="prose"><Content /></div>
+    <div class="gallery">
+      {imgs.map((src: string, i: number) => <img src={src} alt={`${p.data.title} – ảnh ${i + 1}`} loading={i ? 'lazy' : 'eager'} />)}
+    </div>
+    <nav class="pager">
+      {prev ? <a href={`/work/${prev.id}/`}>← {prev.data.title}</a> : <span />}
+      <a href="/?s=portfolio">Tất cả dự án</a>
+      {next ? <a href={`/work/${next.id}/`}>{next.data.title} →</a> : <span />}
+    </nav>
+  </main>
+</Base>

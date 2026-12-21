@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import Carousel from '../components/Carousel.astro';
+import RichText from '../components/RichText.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { site, isExternal, getWork } from '../lib/site';
+
+const work = await getWork();
+const imgsOf = (p: any) => (p.data.gallery || []).map((g: any) => g.image).filter(Boolean);
+const services = [...new Set(work.flatMap((p) => p.data.services))].sort();
+const soon = !!site.portfolio_coming_soon;
+---
+<Base home>
+  <main class="container" id="container">
+    <div class="flipper">
+      <!-- HOME (mặt trước) -->
+      <section class="front" id="homeView">
+        <div class="home">
+          <h1 class="logo" id="logo" aria-label={site.logo_text || site.name}>
+            <svg id="logoSvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMinYMax meet"><text id="logoText" x="0" y="0" font-size="200">{site.logo_text || site.name}</text></svg>
+          </h1>
+          <div class="squares">
+            {site.photo && <div class="square"><img src={site.photo} alt={site.name} /></div>}
+            <div class="square square--toggle"><ThemeToggle icon={site.icon} /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO (mặt sau) -->
+      <section class="back" id="portfolioView">
+        {soon ? (
+          <div class="soon">
+            {site.coming_soon_image && <img src={site.coming_soon_image} alt="Logo Tran Duy" />}
+            <p>{site.coming_soon_text || 'Chưa sẵn sàng, Duy sẽ cập nhật sau.'}</p>
+          </div>
+        ) : (
+          <Fragment>
+            <div class="controls">
+              <div class="filters" id="filters">
+                <button class="filterButton active" data-filter="">{site.filter_all_label || 'All'}</button>
+                {services.map((s) => <button class="filterButton" data-filter={s}>{s}</button>)}
+              </div>
+            </div>
+            <div id="grid" class="grid">
+              {work.filter((p) => imgsOf(p).length).map((p, i) => (
+                <div class="useblock" data-services={JSON.stringify(p.data.services)}>
+                  <Carousel images={imgsOf(p)} title={p.data.title} eager={i < 6} />
+                  <div class="usecredits"><h2><a href={`/work/${p.id}/`}>{p.data.title}</a><span class="studiocredit">{p.data.services.join(', ')}</span></h2></div>
+                </div>
+              ))}
+            </div>
+            <div id="list" class="list">
+              {work.map((p) => (
+                <div class="projItem" data-services={JSON.stringify(p.data.services)}>
+                  <div class="projTitle">
+                    <p>{p.data.title}</p>
+                    <p class="muted">{p.data.services.join(', ')}</p>
+                    <p class="muted">{p.data.date?.getFullYear()}</p>
+                  </div>
+                  <div class="projContent">
+                    <a class="projLink" href={`/work/${p.id}/`}>Xem dự án →</a>
+                    {imgsOf(p).map((src: string) => <img src={src} alt={p.data.title} loading="lazy" />)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Fragment>
+        )}
+      </section>
+
+      <!-- INFORMATION (mặt sau) -->
+      <section class="back" id="infoView">
+        <div class="info-grid" id="infoGrid">
+          {(site.info_columns || []).map((col: any) => (
+            <div class="info-col" style={`grid-column: span ${col.span || 2}`}>
+              {(col.sections || []).map((sec: any) => (
+                <div class="info-sec">
+                  {sec.title && <p class="title">{sec.title}</p>}
+                  {(sec.items || []).map((it: any) =>
+                    it.url ? <a href={it.url} {...(isExternal(it.url) && !it.url.startsWith('mailto:') ? { target: '_blank', rel: 'noopener' } : {})}>{it.label}</a> : <a>{it.label}</a>)}
+                  {sec.text && <RichText text={sec.text} />}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { initCarousels } from '../lib/carousel';
+  const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s) as T;
+
+  /* ---------- LOGO tự co giãn theo chiều ngang ---------- */
+  const logoText = $<SVGTextElement>('#logoText'), logoSvg = $<SVGSVGElement>('#logoSvg');
+  const fitLogo = () => {
+    const b = logoText.getBBox();
+    if (!b.width) return;
+    logoSvg.setAttribute('viewBox', `${b.x} ${b.y + b.height * 0.12} ${b.width} ${b.height * 0.88}`);
+    // Safari không tự tính lại chiều cao SVG khi đổi viewBox → đặt tỉ lệ rõ ràng
+    logoSvg.style.aspectRatio = `${b.width} / ${b.height * 0.88}`;
+    logoSvg.style.height = 'auto';
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitLogo);
+  setTimeout(fitLogo, 300);
+  addEventListener('load', fitLogo);
+
+  // bảo vệ ảnh cá nhân: chặn chuột phải / kéo thả ảnh ở trang chủ
+  document.querySelectorAll('.square').forEach((sq) =>
+    ['contextmenu', 'dragstart'].forEach((ev) => sq.addEventListener(ev, (e) => e.preventDefault())));
+
+  /* ---------- PORTFOLIO: bộ lọc + lưới so le ---------- */
+  initCarousels();
+  const grid = $('#grid'), filters = $('#filters');
+  let current = new URLSearchParams(location.search).get('service') || '';
+  const blocks = grid ? [...grid.querySelectorAll<HTMLElement>('.useblock')] : [];
+  const rows = [...document.querySelectorAll<HTMLElement>('.projItem')];
+  const match = (n: HTMLElement) => !current || JSON.parse(n.dataset.services || '[]').includes(current);
+  const colCount = () => (innerWidth <= 640 ? 1 : innerWidth <= 900 ? 2 : 3);
+  let lastCols = 0;
+  function layout() {
+    if (!grid) return;
+    const n = colCount(); lastCols = n;
+    const cols = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'grid__col', _h: 0 }) as any);
+    blocks.filter(match).forEach((b) => {
+      const img = b.querySelector('img');
+      const ratio = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
+      const target = cols.reduce((a, c) => (c._h < a._h ? c : a), cols[0]);
+      target.append(b); target._h += ratio + 0.12;
+    });
+    grid.replaceChildren(...cols);
+  }
+  function applyFilter() {
+    rows.forEach((r) => (r.style.display = match(r) ? '' : 'none'));
+    filters?.querySelectorAll<HTMLElement>('.filterButton').forEach((b) => b.classList.toggle('active', b.dataset.filter === current));
+    layout();
+  }
+  filters?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('.filterButton');
+    if (!b) return;
+    current = b.dataset.filter || '';
+    const u = new URL(location.href);
+    current ? u.searchParams.set('service', current) : u.searchParams.delete('service');
+    history.replaceState(null, '', u);
+    applyFilter();
+  });
+  rows.forEach((r) => r.querySelector('.projTitle')!.addEventListener('click', () => r.classList.toggle('open')));
+  applyFilter();
+  Promise.all(blocks.map((b) => {
+    const img = b.querySelector('img');
+    return !img || img.complete ? null : new Promise((res) => (img.onload = img.onerror = res));
+  })).then(layout);
+  addEventListener('resize', () => { if (colCount() !== lastCols) layout(); });
+
+  /* ---------- ĐIỀU HƯỚNG + HIỆU ỨNG LẬT ---------- */
+  const container = $('#container');
+  const backs: Record<string, HTMLElement> = { portfolio: $('#portfolioView'), info: $('#infoView') };
+  const setFrontHeight = () => {
+    const vh = document.documentElement.clientHeight || innerHeight;
+    const top = container.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(container).paddingTop);
+    container.style.setProperty('--front-h', `${Math.max(vh - top - vh * 0.02, vh * 0.5)}px`);
+  };
+  setFrontHeight();
+  addEventListener('resize', setFrontHeight);
+  // Safari đôi khi đo sai lúc trang vừa tải → đo lại khi font/ảnh tải xong
+  addEventListener('load', setFrontHeight);
+  addEventListener('pageshow', setFrontHeight);
+  document.fonts?.ready.then(setFrontHeight);
+  setTimeout(setFrontHeight, 500);
+  // ?debug=1: hiện số đo để kiểm tra lỗi hiển thị trên trình duyệt khác
+  if (new URLSearchParams(location.search).has('debug')) setTimeout(() => {
+    const r = (sel: string) => { const e = document.querySelector(sel); if (!e) return '-'; const b = e.getBoundingClientRect(); return `${Math.round(b.top)}/${Math.round(b.height)}`; };
+    const d = document.createElement('pre');
+    d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;background:#ff0;color:#000;padding:8px;font:12px monospace';
+    d.textContent = `vh ${innerHeight} ch ${document.documentElement.clientHeight}\nfront-h ${container.style.getPropertyValue('--front-h')}\ncontainer ${r('#container')} flipper ${r('.flipper')}\nfront ${r('#homeView')} home ${r('.home')}\nsvg ${r('#logoSvg')} vb ${logoSvg.getAttribute('viewBox')}\n${navigator.userAgent.slice(-40)}`;
+    document.body.appendChild(d);
+  }, 1500);
+  let hideTimer: number;
+  function go(name: string, push = true) {
+    clearTimeout(hideTimer);
+    if (!backs[name]) name = 'home';
+    if (name === 'home') {
+      container.classList.remove('flipped');
+      Object.values(backs).forEach((b) => b.classList.remove('is-active'));
+      hideTimer = window.setTimeout(() => Object.values(backs).forEach((b) => b.classList.remove('is-shown')), 600);
+    } else {
+      Object.entries(backs).forEach(([k, b]) => { b.classList.toggle('is-shown', k === name); b.classList.toggle('is-active', k === name); });
+      container.classList.add('flipped');
+    }
+    document.querySelectorAll<HTMLElement>('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === name));
+    $('#bio').classList.toggle('topnav__bio--expandable', name !== 'portfolio');
+    if (push) {
+      const u = new URL(location.href);
+      name === 'home' ? u.searchParams.delete('s') : u.searchParams.set('s', name);
+      if (name !== 'portfolio') u.searchParams.delete('service');
+      history.pushState(null, '', u);
+    }
+    if (name === 'home') { fitLogo(); setFrontHeight(); }
+    if (name === 'portfolio') layout();
+    scrollTo(0, 0);
+  }
+  document.querySelectorAll<HTMLElement>('[data-view]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); go(b.dataset.view!); }));
+  $('#bio').addEventListener('click', (e) => { if ((e.target as HTMLElement).tagName !== 'A') go('home'); });
+  addEventListener('popstate', () => go(new URLSearchParams(location.search).get('s') || 'home', false));
+  addEventListener('keyup', (e) => { if (e.key === 'Escape') go('home'); });
+  go(new URLSearchParams(location.search).get('s') || 'home', false);
+</script>

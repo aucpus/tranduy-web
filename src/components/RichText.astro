@@ -1,0 +1,11 @@
+---
+// Đoạn văn cho phép viết link dạng [chữ](https://...)
+import { isExternal } from '../lib/site';
+const { text = '' } = Astro.props;
+const parts = String(text).split(/(\[[^\]]+\]\([^)]+\))/g).map((p) => {
+  const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return m ? { label: m[1], url: m[2] } : p;
+});
+---
+<p class="text">{parts.map((p: any) => typeof p === 'string' ? p :
+  <a href={p.url} {...(isExternal(p.url) && !p.url.startsWith('mailto:') ? { target: '_blank', rel: 'noopener' } : {})}>{p.label}</a>)}</p>
