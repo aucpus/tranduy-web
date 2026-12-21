@@ -57,7 +57,13 @@ const ogImage = new URL(image || site.og_image || '/images/og-default.png', Astr
     let seen = false; try { seen = !!localStorage.getItem('themeSeen'); } catch (e) {}
     if (!seen) document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
       b.classList.add('hint');
-      setTimeout(() => { b.classList.add('is-hinting'); setTimeout(() => b.classList.remove('is-hinting'), 3000); }, 1200);
+      // Hiện nhãn sau 2 giây, giữ 5 giây, ẩn 5 giây rồi lặp lại (dừng khi khách đã bấm)
+      const show = () => {
+        if (!b.classList.contains('hint')) return;
+        b.classList.add('is-hinting');
+        setTimeout(() => { b.classList.remove('is-hinting'); setTimeout(show, 5000); }, 5000);
+      };
+      setTimeout(show, 2000);
     });
 
     // Bấm vào tên (nút đen) để về trang chủ; trang chủ tự xử lý lật về mặt trước
