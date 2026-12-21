@@ -50,8 +50,15 @@ const ogImage = new URL(image || site.og_image || '/images/og-default.png', Astr
       const cur = document.documentElement.dataset.theme || 'light';
       const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
       if (next === 'light') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch (e) {}
+      try { localStorage.setItem('theme', next); localStorage.setItem('themeSeen', '1'); } catch (e) {}
+      document.querySelectorAll('[data-theme-toggle]').forEach((x) => x.classList.remove('hint', 'is-hinting'));
     }));
+    // Khách chưa từng bấm: nút lắc nhẹ định kỳ, nhãn gợi ý hiện 3 giây sau khi vào trang
+    let seen = false; try { seen = !!localStorage.getItem('themeSeen'); } catch (e) {}
+    if (!seen) document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
+      b.classList.add('hint');
+      setTimeout(() => { b.classList.add('is-hinting'); setTimeout(() => b.classList.remove('is-hinting'), 3000); }, 1200);
+    });
 
     // Bấm vào tên (nút đen) để về trang chủ; trang chủ tự xử lý lật về mặt trước
     const bio = document.getElementById('bio');
